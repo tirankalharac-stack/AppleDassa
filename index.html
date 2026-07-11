@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appledassa | Premium Devices & Expert Repairs</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk for modern headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA8C2C',
+                            glow: 'rgba(212, 175, 55, 0.6)'
+                        },
+                        apple: {
+                            black: '#030303',
+                            dark: '#0a0a0a',
+                            card: '#121212',
+                            gray: '#86868b',
+                            light: '#f5f5f7',
+                            white: '#ffffff'
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030303; /* Deeper black for ultra-premium look */
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Premium Fade In Animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Nav & Cards */
+        .glass-nav {
+            background: rgba(3, 3, 3, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transform: skewX(-25deg);
+            transition: all 0.7s ease;
+        }
+        
+        .glass-card:hover::before {
+            left: 150%;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.8);
+            background: rgba(212, 175, 55, 0.08);
+            box-shadow: 0 20px 50px -10px rgba(212, 175, 55, 0.3);
+            transform: translateY(-12px) scale(1.03);
+            z-index: 10;
+        }
+
+        /* NEW: Ultra Premium Floating Phone Effect (Replaced 360 spin) */
+        @keyframes floatTilt {
+            0%, 100% { transform: translateY(0px) rotateX(4deg) rotateY(-6deg) translateZ(0); filter: drop-shadow(0 30px 40px rgba(212,175,55,0.2)); }
+            50% { transform: translateY(-20px) rotateX(2deg) rotateY(4deg) translateZ(20px); filter: drop-shadow(0 40px 60px rgba(212,175,55,0.4)); }
+        }
+        .premium-phone-mockup {
+            animation: floatTilt 8s ease-in-out infinite;
+            border-radius: 3.5rem;
+            padding: 8px; /* Titanium Bezel thickness */
+            background: linear-gradient(145deg, #555, #111, #444);
+            box-shadow: 
+                inset 0 0 0 2px rgba(255,255,255,0.1), 
+                inset 0 0 20px rgba(0,0,0,1),
+                0 0 0 1px #c5a059,
+                0 0 30px rgba(212,175,55,0.3);
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        .premium-screen {
+            border-radius: 3rem;
+            overflow: hidden;
+            background: #000;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* Ultimate Text Gradients with Shimmer */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #AA8C2C 0%, #F3E5AB 25%, #D4AF37 50%, #F3E5AB 75%, #AA8C2C 100%);
+            background-size: 200% auto;
+            color: #000;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+            animation: shine 4s linear infinite;
+        }
+        
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* SUPER 3D Rotating Phones Effect */
+        .perspective-container {
+            perspective: 2000px;
+            transform-style: preserve-3d;
+        }
+        
+        .phone-float-1 {
+            animation: ultimate3DFloat1 14s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            filter: drop-shadow(-30px 40px 30px rgba(0,0,0,0.9)) drop-shadow(0 0 40px rgba(212, 175, 55, 0.3));
+            transform-origin: center center;
+            z-index: 30;
+        }
+        
+        .phone-float-2 {
+            animation: ultimate3DFloat2 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            filter: drop-shadow(30px 40px 30px rgba(0,0,0,0.9)) drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
+            transform-origin: center center;
+            z-index: 20;
+        }
+
+        /* 17 Pro Max Animation - Epic Rotation */
+        @keyframes ultimate3DFloat1 {
+            0% { transform: translateY(0) translateX(0) translateZ(50px) rotateY(-20deg) rotateX(15deg) rotateZ(-5deg); }
+            25% { transform: translateY(-30px) translateX(20px) translateZ(100px) rotateY(-5deg) rotateX(5deg) rotateZ(0deg); }
+            50% { transform: translateY(-10px) translateX(40px) translateZ(150px) rotateY(15deg) rotateX(-10deg) rotateZ(5deg); }
+            75% { transform: translateY(20px) translateX(20px) translateZ(100px) rotateY(5deg) rotateX(0deg) rotateZ(0deg); }
+            100% { transform: translateY(0) translateX(0) translateZ(50px) rotateY(-20deg) rotateX(15deg) rotateZ(-5deg); }
+        }
+
+        /* 16 Air Animation - Smooth Opposite Rotation */
+        @keyframes ultimate3DFloat2 {
+            0% { transform: translateY(20px) translateX(0) translateZ(-50px) rotateY(25deg) rotateX(-10deg) rotateZ(5deg) scale(0.85); }
+            25% { transform: translateY(40px) translateX(-30px) translateZ(-20px) rotateY(10deg) rotateX(-5deg) rotateZ(0deg) scale(0.9); }
+            50% { transform: translateY(10px) translateX(-50px) translateZ(0px) rotateY(-15deg) rotateX(15deg) rotateZ(-5deg) scale(0.95); }
+            75% { transform: translateY(-10px) translateX(-30px) translateZ(-20px) rotateY(0deg) rotateX(5deg) rotateZ(0deg) scale(0.9); }
+            100% { transform: translateY(20px) translateX(0) translateZ(-50px) rotateY(25deg) rotateX(-10deg) rotateZ(5deg) scale(0.85); }
+        }
+
+        /* Floating effect for general elements */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Glowing Premium Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8C2C 100%);
+            color: #000;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+        .btn-gold:hover::before {
+            left: 100%;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6), inset 0 0 10px rgba(255,255,255,0.5);
+            transform: scale(1.08);
+            letter-spacing: 1px;
+        }
+
+        /* Pill Hover Glow - Upgraded for Pro Look */
+        .pill-glow:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            border-color: #D4AF37;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(0,0,0,0.8));
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* Custom selection color */
+        ::selection {
+            background-color: #D4AF37;
+            color: #000;
+        }
+        
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030303; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222; 
+            border-radius: 5px;
+            border: 2px solid #030303;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37; 
+        }
+        
+        /* Floating Contact Widget */
+        .floating-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .splash-text-gradient {
+            background: linear-gradient(to right, #ffffff 0%, #D4AF37 50%, #ffffff 100%);
+            background-size: 200% auto;
+            color: #000;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+            animation: splashShine 3s linear infinite;
+        }
+        @keyframes splashShine {
+            to { background-position: 200% center; }
+        }
+        
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen overflow-hidden" id="main-body">
+
+    <div id="splash-screen" class="fixed inset-0 z-[1000] bg-[#030303] flex items-center justify-center transition-all duration-1000">
+        <div class="relative flex flex-col items-center">
+            <!-- Glowing orb -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-gold rounded-full mix-blend-screen filter blur-[80px] opacity-0 transition-opacity duration-1000" id="splash-glow"></div>
+            
+            <div class="overflow-hidden relative z-10">
+                <h1 class="text-4xl md:text-7xl font-black tracking-[0.3em] uppercase splash-text-gradient flex gap-3 md:gap-6">
+                    <span class="inline-block transform translate-y-[120%] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]" id="splash-apple">APPLE</span>
+                    <span class="inline-block transform translate-y-[120%] transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] delay-200" id="splash-dassa">DASSA</span>
+                </h1>
+            </div>
+            <div class="w-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent mt-8 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] delay-500 shadow-[0_0_15px_rgba(212,175,55,0.8)]" id="splash-line"></div>
+        </div>
+    </div>
+
+    <!-- Background Ambient Glows (Enhanced) -->
+    <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-purple-600 rounded-full mix-blend-screen filter blur-[150px] opacity-20 pointer-events-none z-0 animate-pulse"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-cyan-500 rounded-full mix-blend-screen filter blur-[180px] opacity-15 pointer-events-none z-0 animate-pulse" style="animation-delay: 2s;"></div>
+    <div class="fixed top-[40%] left-[60%] w-[30vw] h-[30vw] bg-gold-dark rounded-full mix-blend-screen filter blur-[150px] opacity-20 pointer-events-none z-0"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="glass-nav fixed w-full z-50 top-0 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Image -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer group" onclick="scrollToSection('home')">
+                    <div class="text-lg md:text-xl font-black uppercase tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-white via-gold to-white bg-[length:200%_auto] flex items-center min-w-[280px]">
+                        <span class="typewriter-logo"></span><span class="text-gold font-light animate-[ping_1s_infinite] ml-1">|</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="scrollToSection('home')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Home</button>
+                    <button onclick="scrollToSection('services')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Services</button>
+                    <button onclick="scrollToSection('inventory')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Devices</button>
+                    <button onclick="scrollToSection('repairs')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Repairs</button>
+                    <button onclick="scrollToSection('why-us')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Why Us</button>
+                    <button onclick="scrollToSection('reviews')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Reviews</button>
+                    <button onclick="scrollToSection('about')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">About</button>
+                    <button onclick="scrollToSection('contact')" class="btn-gold px-7 py-3 rounded-full text-xs font-extrabold uppercase tracking-[0.2em] shadow-[0_0_15px_rgba(212,175,55,0.4)]">Contact Us</button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-gold focus:outline-none transition">
+                        <svg class="h-8 w-8 drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-apple-dark/95 backdrop-blur-xl border-t border-white/10 absolute w-full shadow-2xl transition-all">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <button onclick="scrollToSection('home'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Home</button>
+                <button onclick="scrollToSection('services'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Services</button>
+                <button onclick="scrollToSection('inventory'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Devices</button>
+                <button onclick="scrollToSection('repairs'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Repairs</button>
+                <button onclick="scrollToSection('why-us'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Why Us</button>
+                <button onclick="scrollToSection('reviews'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Reviews</button>
+                <button onclick="scrollToSection('about'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">About</button>
+                <button onclick="scrollToSection('contact'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-bold text-gold hover:pl-4 transition-all">Contact Us</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow relative z-10">
+        
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center justify-center pt-28 pb-10 overflow-hidden">
+            <!-- Grid Background Pattern -->
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAwIDEwIEwgNDAgMTAgTSAxMCAwIEwgMTAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] z-0"></div>
+            
+            <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center mt-10">
+                
+                <!-- Text Content Left -->
+                <div class="flex flex-col items-center lg:items-start text-center lg:text-left fade-up">
+                    <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gold/40 bg-gold/10 text-gold text-xs font-extrabold tracking-[0.2em] uppercase mb-8 backdrop-blur-md shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span> Appledassa Store
+                    </div>
+                    
+                    <h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-4 leading-[1.1] drop-shadow-2xl">
+                        Premium Devices. <br />
+                        <span class="text-gradient-gold">Expert Repairs.</span>
+                    </h1>
+                    
+                    <p class="mt-6 max-w-xl text-lg md:text-xl text-gray-300 mb-12 font-light leading-relaxed">
+                        Quality, responsibility, and trust. Experience the pinnacle of smartphone technology with our genuine products and professional unlocking solutions.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
+                        <button onclick="scrollToSection('inventory')" class="w-full sm:w-auto btn-gold font-extrabold py-4 px-10 rounded-full flex items-center justify-center gap-3 text-sm tracking-wider">
+                            EXPLORE DEVICES <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="https://wa.me/94706508449" target="_blank" class="w-full sm:w-auto bg-white/5 backdrop-blur-md text-white font-bold py-4 px-10 rounded-full border border-white/20 hover:border-gold hover:bg-gold/10 hover:text-gold transition-all duration-300 flex items-center justify-center gap-3 text-sm tracking-wider shadow-lg">
+                            <i class="fa-brands fa-whatsapp text-xl text-green-400"></i> BOOK REPAIR
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NEW: Ultra-Premium Realistic Floating iPhone 17 Pro Max (BACK VIEW) -->
+                <div class="relative w-full h-[500px] md:h-[700px] flex justify-center items-center mt-10 lg:mt-0 perspective-container">
+                    <!-- Intense Glowing aura behind the phone -->
+                    <div class="absolute inset-0 bg-gold blur-[100px] opacity-20 rounded-full mix-blend-screen pointer-events-none animate-pulse"></div>
+                    
+                    <!-- MASTERPIECE: Realistic Floating Phone Mockup (Back Side) -->
+                    <div class="relative w-[240px] md:w-[320px] h-[490px] md:h-[660px] premium-phone-mockup z-20">
+                        <!-- Titanium Edge Reflection -->
+                        <div class="absolute top-0 left-0 w-full h-full rounded-[3.5rem] bg-gradient-to-tr from-white/20 to-transparent pointer-events-none border border-gold/40 z-50"></div>
+                        
+                        <!-- Back Face (Titanium Finish) -->
+                        <div class="w-full h-full rounded-[3.1rem] bg-gradient-to-br from-[#1a1a1c] via-[#0f0f11] to-[#1a1a1c] relative border border-gray-700/50 shadow-[inset_0_0_10px_rgba(0,0,0,0.8)] overflow-hidden">
+                            
+                            <!-- Apple Logo -->
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/50 drop-shadow-[0_0_2px_rgba(255,255,255,0.3)]">
+                                <i class="fa-brands fa-apple text-5xl md:text-6xl"></i>
+                            </div>
+                            
+                            <!-- Pro Camera System Island -->
+                            <div class="absolute top-5 left-5 md:top-7 md:left-7 w-[100px] md:w-[140px] h-[100px] md:h-[140px] bg-gradient-to-br from-gray-700/30 to-black/60 rounded-[2.5rem] border border-white/10 shadow-[0_10px_20px_rgba(0,0,0,0.5)] backdrop-blur-md">
+                                
+                                <!-- Top Left Lens -->
+                                <div class="absolute top-2 left-2 md:top-3 md:left-3 w-[40px] md:w-[55px] h-[40px] md:h-[55px] rounded-full bg-[#050505] border-2 border-gray-600/50 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_5px_10px_rgba(0,0,0,0.5)] flex items-center justify-center">
+                                    <div class="w-4 md:w-6 h-4 md:h-6 rounded-full bg-gradient-to-br from-[#1a1a2e] to-[#000] shadow-[inset_0_0_5px_rgba(100,150,255,0.3)] border border-white/5 relative overflow-hidden">
+                                         <div class="absolute top-1 left-1 w-2 h-2 rounded-full bg-white/20 blur-[1px]"></div>
+                                         <div class="absolute bottom-1 right-1 w-1 h-1 rounded-full bg-blue-400/20 blur-[1px]"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Bottom Left Lens -->
+                                <div class="absolute bottom-2 left-2 md:bottom-3 md:left-3 w-[40px] md:w-[55px] h-[40px] md:h-[55px] rounded-full bg-[#050505] border-2 border-gray-600/50 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_5px_10px_rgba(0,0,0,0.5)] flex items-center justify-center">
+                                    <div class="w-4 md:w-6 h-4 md:h-6 rounded-full bg-gradient-to-br from-[#1a1a2e] to-[#000] shadow-[inset_0_0_5px_rgba(100,150,255,0.3)] border border-white/5 relative overflow-hidden">
+                                         <div class="absolute top-1 left-1 w-2 h-2 rounded-full bg-white/20 blur-[1px]"></div>
+                                         <div class="absolute bottom-1 right-1 w-1 h-1 rounded-full bg-blue-400/20 blur-[1px]"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Center Right Lens -->
+                                <div class="absolute top-1/2 -translate-y-1/2 right-2 md:right-3 w-[40px] md:w-[55px] h-[40px] md:h-[55px] rounded-full bg-[#050505] border-2 border-gray-600/50 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_5px_10px_rgba(0,0,0,0.5)] flex items-center justify-center">
+                                    <div class="w-4 md:w-6 h-4 md:h-6 rounded-full bg-gradient-to-br from-[#1a1a2e] to-[#000] shadow-[inset_0_0_5px_rgba(100,150,255,0.3)] border border-white/5 relative overflow-hidden">
+                                        <div class="absolute top-1 left-1 w-2 h-2 rounded-full bg-white/20 blur-[1px]"></div>
+                                        <div class="absolute bottom-1 right-1 w-1 h-1 rounded-full bg-blue-400/20 blur-[1px]"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- LiDAR Scanner -->
+                                <div class="absolute bottom-4 right-4 md:bottom-6 md:right-5 w-4 md:w-6 h-4 md:h-6 rounded-full bg-[#0a0a0a] border border-gray-700/50 shadow-[inset_0_0_5px_rgba(0,0,0,1)] flex items-center justify-center">
+                                     <div class="w-1.5 h-1.5 rounded-full bg-red-900/30"></div>
+                                </div>
+                                
+                                <!-- True Tone Flash -->
+                                <div class="absolute top-4 right-4 md:top-6 md:right-5 w-3 md:w-5 h-3 md:h-5 rounded-full bg-gradient-to-tr from-yellow-100 to-white border border-gray-300/50 shadow-[0_0_8px_rgba(255,255,200,0.6)] flex items-center justify-center">
+                                    <div class="w-1 h-1 rounded-full bg-yellow-400/50 blur-[1px]"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Diagonal Glare on Back Glass -->
+                            <div class="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-gradient-to-b from-white/10 via-white/5 to-transparent transform rotate-[35deg] pointer-events-none mix-blend-screen opacity-50"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mouse Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-bounce">
+                <span class="text-xs uppercase tracking-widest text-gold font-bold">Scroll Down</span>
+                <i class="fa-solid fa-chevron-down text-white"></i>
+            </div>
+        </section>
+
+        <!-- Premium Stats / Trust Bar -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 -mt-10 mb-20 fade-up">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-0 w-full border border-gold/20 py-10 bg-[#0a0a0a]/80 backdrop-blur-xl rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden relative">
+                <!-- Inner glow line -->
+                <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent opacity-50"></div>
+                
+                <div class="flex flex-col items-center group cursor-default p-4 hover:bg-white/5 transition duration-300 fade-up delay-100">
+                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 group-hover:text-gradient-gold transition-all">100%</span>
+                    <span class="text-[10px] md:text-xs text-gold uppercase tracking-[0.2em] mt-3 font-bold">Trust & Safety</span>
+                </div>
+                <div class="flex flex-col items-center group cursor-default p-4 border-l border-white/5 hover:bg-white/5 transition duration-300 fade-up delay-200">
+                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 group-hover:text-gradient-gold transition-all">1000+</span>
+                    <span class="text-[10px] md:text-xs text-gold uppercase tracking-[0.2em] mt-3 font-bold">Devices Repaired</span>
+                </div>
+                <div class="flex flex-col items-center group cursor-default p-4 border-t md:border-t-0 md:border-l border-white/5 hover:bg-white/5 transition duration-300 fade-up delay-300">
+                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 group-hover:text-gradient-gold transition-all">PRO</span>
+                    <span class="text-[10px] md:text-xs text-gold uppercase tracking-[0.2em] mt-3 font-bold">Expert Technicians</span>
+                </div>
+                <div class="flex flex-col items-center group cursor-default p-4 border-t md:border-t-0 border-l border-white/5 hover:bg-white/5 transition duration-300 fade-up delay-400">
+                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500 group-hover:text-gradient-gold transition-all">24/7</span>
+                    <span class="text-[10px] md:text-xs text-gold uppercase tracking-[0.2em] mt-3 font-bold">Customer Support</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20 fade-up">
+                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">What We Do</h2>
+                    <h3 class="text-5xl md:text-7xl font-bold text-white tracking-tight">Professional <span class="text-gradient-gold">Services.</span></h3>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-8"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Service 1 -->
+                    <div class="glass-card rounded-[2.5rem] p-10 fade-up delay-100 group hover:bg-gradient-to-br hover:from-white/5 hover:to-blue-900/20 hover:border-blue-500/30">
+                        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-black text-3xl mb-8 shadow-[0_10px_30px_rgba(6,182,212,0.4)] group-hover:scale-110 transition-transform duration-500">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-cyan-400 transition-colors">Device Sales</h3>
+                        <p class="text-gray-400 leading-relaxed font-light text-lg">
+                            Offering Brand New iPhones, Android Phones, Accessories, and Imports in the best possible condition. We guarantee premium quality products.
+                        </p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="glass-card rounded-[2.5rem] p-10 fade-up delay-200 group md:translate-y-12 relative overflow-hidden border-gold/30 hover:bg-gradient-to-br hover:from-white/5 hover:to-gold-dark/20">
+                        <!-- Glow effect inside card -->
+                        <div class="absolute -top-20 -right-20 w-64 h-64 bg-gold blur-[80px] opacity-20 group-hover:opacity-50 transition-opacity duration-700"></div>
+                        
+                        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-gold to-yellow-200 flex items-center justify-center text-black text-3xl mb-8 shadow-[0_10px_30px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform duration-500">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-gold transition-colors">Expert Repairs</h3>
+                        <p class="text-gray-300 leading-relaxed font-light text-lg">
+                            Clean, professional, and honest repair services. Every device is handled with responsibility and the intention of giving the best possible result.
+                        </p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="glass-card rounded-[2.5rem] p-10 fade-up delay-300 group hover:bg-gradient-to-br hover:from-white/5 hover:to-purple-900/20 hover:border-purple-500/30">
+                        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-purple-500 to-fuchsia-400 flex items-center justify-center text-black text-3xl mb-8 shadow-[0_10px_30px_rgba(168,85,247,0.4)] group-hover:scale-110 transition-transform duration-500">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-fuchsia-400 transition-colors">Software & Unlocking</h3>
+                        <p class="text-gray-400 leading-relaxed font-light text-lg">
+                            Specializing in iPhone and Android Unlocking, Software Fixes, System Errors, Flashing, Recovery, and Complex Updates.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Available Devices / Inventory Section -->
+        <section id="inventory" class="py-32 bg-[#050505] relative border-t border-white/5 overflow-hidden">
+            <!-- Decorative circle -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-white/5 rounded-full pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16 fade-up">
+                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Our Inventory</h2>
+                    <h3 class="text-5xl md:text-7xl font-bold text-white tracking-tight mb-8">iPhones We Offer.</h3>
+                    
+                    <div class="inline-flex flex-wrap justify-center gap-4 mb-10">
+                        <span class="px-6 py-2 rounded-full border border-gold/40 bg-gold/10 text-gold font-bold tracking-wider text-sm shadow-[0_0_20px_rgba(212,175,55,0.15)] backdrop-blur-md hover:bg-gold hover:text-black transition duration-300 cursor-default">Retail & Wholesale</span>
+                        <span class="px-6 py-2 rounded-full border border-white/20 bg-white/5 text-white font-bold tracking-wider text-sm shadow-[0_0_20px_rgba(255,255,255,0.05)] backdrop-blur-md hover:bg-white hover:text-black transition duration-300 cursor-default">Brand New & 2nd Hand</span>
+                        <span class="px-6 py-2 rounded-full border border-gold/40 bg-gold/10 text-gold font-bold tracking-wider text-sm shadow-[0_0_20px_rgba(212,175,55,0.15)] backdrop-blur-md hover:bg-gold hover:text-black transition duration-300 cursor-default">Pre-orders Available</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 max-w-6xl mx-auto fade-up">
+                    <!-- Pill styles upgraded with .pill-glow -->
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone X</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone XS</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone XS Max</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone XR</div>
+                    
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 11</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 11 Pro</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 11 Pro Max</div>
+                    
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone SE (2nd Gen)</div>
+                    
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 12 mini</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 12</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 12 Pro</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 12 Pro Max</div>
+                    
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 13 mini</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 13</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 13 Pro</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 13 Pro Max</div>
+                    
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone SE (3rd Gen)</div>
+                    
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 14</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 14 Plus</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 14 Pro</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 14 Pro Max</div>
+                    
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 15</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 15 Plus</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 15 Pro</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 15 Pro Max</div>
+                    
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 16</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 16 Plus</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 16 Pro</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 16 Pro Max</div>
+                    <div class="px-6 py-3 rounded-2xl glass-card text-gray-300 hover:bg-gradient-to-r hover:from-gold hover:to-gold-dark hover:text-black hover:font-bold transition-all duration-300 font-medium cursor-pointer transform hover:-translate-y-2 pill-glow text-lg">iPhone 16e</div>
+                    
+                    <!-- Highlighted Latest Models -->
+                    <div class="px-6 py-3 rounded-2xl bg-gold/10 border-2 border-gold text-gold hover:bg-gold hover:text-black hover:shadow-[0_0_30px_rgba(212,175,55,0.8)] transition-all duration-300 font-extrabold cursor-pointer transform hover:-translate-y-2 text-lg">iPhone 17</div>
+                    <div class="px-6 py-3 rounded-2xl bg-gold/10 border-2 border-gold text-gold hover:bg-gold hover:text-black hover:shadow-[0_0_30px_rgba(212,175,55,0.8)] transition-all duration-300 font-extrabold cursor-pointer transform hover:-translate-y-2 text-lg">iPhone 17 Plus</div>
+                    <div class="px-6 py-3 rounded-2xl bg-gold/10 border-2 border-gold text-gold hover:bg-gold hover:text-black hover:shadow-[0_0_30px_rgba(212,175,55,0.8)] transition-all duration-300 font-extrabold cursor-pointer transform hover:-translate-y-2 text-lg">iPhone 17 Pro</div>
+                    <div class="px-6 py-3 rounded-2xl bg-gold/10 border-2 border-gold text-gold hover:bg-gold hover:text-black hover:shadow-[0_0_30px_rgba(212,175,55,0.8)] transition-all duration-300 font-extrabold cursor-pointer transform hover:-translate-y-2 text-lg">iPhone 17 Pro Max</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Repair Services Detailed Section -->
+        <section id="repairs" class="py-32 relative bg-[#030303] border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-up">
+                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Our Expertise</h2>
+                    <h3 class="text-5xl md:text-7xl font-bold text-white tracking-tight">Dedicated <span class="text-gradient-gold">Repairs.</span></h3>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-8 mb-12"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto fade-up">
+                    <div class="glass-card p-8 rounded-[2rem] flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6 hover:border-gold transition duration-500 group fade-up delay-100">
+                        <div class="w-20 h-20 rounded-2xl bg-gold/10 border border-gold/20 text-gold flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 group-hover:bg-gold group-hover:text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)]"><i class="fa-solid fa-unlock-keyhole"></i></div>
+                        <div>
+                            <h4 class="text-white font-bold text-2xl mb-2 group-hover:text-gold transition">iPhone & Android Unlocking</h4>
+                            <p class="text-gray-400 text-base leading-relaxed">Network unlocks, carrier unlocks, passcode recovery, and complete device access restoration handled securely.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-8 rounded-[2rem] flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6 hover:border-gold transition duration-500 group fade-up delay-200">
+                        <div class="w-20 h-20 rounded-2xl bg-gold/10 border border-gold/20 text-gold flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 group-hover:bg-gold group-hover:text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)]"><i class="fa-solid fa-bug-slash"></i></div>
+                        <div>
+                            <h4 class="text-white font-bold text-2xl mb-2 group-hover:text-gold transition">Software Fixes & Errors</h4>
+                            <p class="text-gray-400 text-base leading-relaxed">Resolving boot loops, app crashes, storage bugs, and deep OS-level issues efficiently without data loss where possible.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-8 rounded-[2rem] flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6 hover:border-gold transition duration-500 group fade-up delay-300">
+                        <div class="w-20 h-20 rounded-2xl bg-gold/10 border border-gold/20 text-gold flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 group-hover:bg-gold group-hover:text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)]"><i class="fa-solid fa-bolt"></i></div>
+                        <div>
+                            <h4 class="text-white font-bold text-2xl mb-2 group-hover:text-gold transition">Flashing & Recovery</h4>
+                            <p class="text-gray-400 text-base leading-relaxed">Full firmware flashing, dead boot repair, and deep system recovery options for completely bricked devices.</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-8 rounded-[2rem] flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6 hover:border-gold transition duration-500 group fade-up delay-400">
+                        <div class="w-20 h-20 rounded-2xl bg-gold/10 border border-gold/20 text-gold flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 group-hover:bg-gold group-hover:text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)]"><i class="fa-solid fa-arrows-rotate"></i></div>
+                        <div>
+                            <h4 class="text-white font-bold text-2xl mb-2 group-hover:text-gold transition">System Updates</h4>
+                            <p class="text-gray-400 text-base leading-relaxed">Safe and official iOS/Android version updates, stable downgrades, and patch installations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Accessories Section -->
+        <section id="accessories" class="py-24 bg-[#0a0a0a] relative border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-up">
+                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Complete Your Setup</h2>
+                    <h3 class="text-4xl md:text-6xl font-bold text-white tracking-tight">Premium <span class="text-gradient-gold">Accessories.</span></h3>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto fade-up">
+                    <div class="glass-card p-6 rounded-3xl text-center hover:-translate-y-3 transition-all group hover:bg-blue-900/20 hover:border-blue-500/50">
+                        <i class="fa-solid fa-headphones text-5xl text-blue-500 group-hover:text-blue-300 transition mb-4 drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]"></i>
+                        <h4 class="text-white font-bold group-hover:text-blue-300">Audio & Pods</h4>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl text-center hover:-translate-y-3 transition-all group hover:bg-green-900/20 hover:border-green-500/50">
+                        <i class="fa-solid fa-plug text-5xl text-green-500 group-hover:text-green-300 transition mb-4 drop-shadow-[0_0_15px_rgba(34,197,94,0.5)]"></i>
+                        <h4 class="text-white font-bold group-hover:text-green-300">Fast Chargers</h4>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl text-center hover:-translate-y-3 transition-all group hover:bg-purple-900/20 hover:border-purple-500/50">
+                        <i class="fa-solid fa-mobile text-5xl text-purple-500 group-hover:text-purple-300 transition mb-4 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]"></i>
+                        <h4 class="text-white font-bold group-hover:text-purple-300">Premium Covers</h4>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl text-center hover:-translate-y-3 transition-all group hover:bg-rose-900/20 hover:border-rose-500/50">
+                        <i class="fa-solid fa-shield-halved text-5xl text-rose-500 group-hover:text-rose-300 transition mb-4 drop-shadow-[0_0_15px_rgba(244,63,94,0.5)]"></i>
+                        <h4 class="text-white font-bold group-hover:text-rose-300">Screen Guards</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Why Choose Us Section -->
+        <section id="why-us" class="py-24 relative bg-black border-t border-white/5 overflow-hidden">
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-gold/5 blur-[100px] rounded-full pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16 fade-up">
+                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">The Appledassa Advantage</h2>
+                    <h3 class="text-4xl md:text-6xl font-bold text-white tracking-tight">Why Choose <span class="text-gradient-gold">Us?</span></h3>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto fade-up">
+                    <div class="glass-card p-10 rounded-[2.5rem] text-center group hover:bg-gold/5 transition-all duration-500">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-gold-dark to-gold text-black flex items-center justify-center text-4xl mb-6 shadow-[0_0_30px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3">Premium Quality</h4>
+                        <p class="text-gray-400 font-light text-lg">We only deal with authentic, high-quality devices and genuine replacement parts. No compromises.</p>
+                    </div>
+                    <div class="glass-card p-10 rounded-[2.5rem] text-center group hover:bg-gold/5 transition-all duration-500 border-gold/30">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-black text-gold border-4 border-gold flex items-center justify-center text-4xl mb-6 shadow-[0_0_30px_rgba(212,175,55,0.2)] group-hover:scale-110 transition-transform group-hover:bg-gold group-hover:text-black">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3">Trusted Service</h4>
+                        <p class="text-gray-400 font-light text-lg">Honesty and transparency are our core values. We don't hide issues, we solve them with full responsibility.</p>
+                    </div>
+                    <div class="glass-card p-10 rounded-[2.5rem] text-center group hover:bg-gold/5 transition-all duration-500">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-gold-dark to-gold text-black flex items-center justify-center text-4xl mb-6 shadow-[0_0_30px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bolt-lightning"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white mb-3">Fast Turnaround</h4>
+                        <p class="text-gray-400 font-light text-lg">Your time is valuable. Our expert technicians ensure quick and efficient repairs without losing quality.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Customer Reviews -->
+        <section id="reviews" class="py-24 bg-[#050505] relative border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 fade-up">
+                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Client Testimonials</h2>
+                    <h3 class="text-4xl md:text-6xl font-bold text-white tracking-tight">What They <span class="text-gradient-gold">Say.</span></h3>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto fade-up">
+                    <div class="glass-card p-10 rounded-[2.5rem] relative hover:border-gold/50 transition-colors">
+                        <i class="fa-solid fa-quote-right absolute top-8 right-8 text-6xl text-white/5"></i>
+                        <div class="flex items-center gap-2 text-gold mb-6 text-lg">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-8 text-xl leading-relaxed">"Best place to repair an iPhone! Dassa is super genuine and fixed my locked phone when others said it was impossible. Highly recommended!"</p>
+                        <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-black text-xl font-black">K</div>
+                            <div>
+                                <h5 class="text-white font-bold text-lg">Kasun Silva</h5>
+                                <p class="text-gold text-sm tracking-widest uppercase">iPhone 13 Pro Max Repair</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card p-10 rounded-[2.5rem] relative hover:border-gold/50 transition-colors">
+                        <i class="fa-solid fa-quote-right absolute top-8 right-8 text-6xl text-white/5"></i>
+                        <div class="flex items-center gap-2 text-gold mb-6 text-lg">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-8 text-xl leading-relaxed">"Bought a brand new 15 Pro Max from Appledassa. Excellent service, great price, and the customer support is top-notch. Trustworthy seller."</p>
+                        <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-black text-xl font-black">S</div>
+                            <div>
+                                <h5 class="text-white font-bold text-lg">Shenal Perera</h5>
+                                <p class="text-gold text-sm tracking-widest uppercase">New Device Purchase</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-32 bg-[#030303] relative border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="order-2 lg:order-1 fade-up">
+                        <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">The Story</h2>
+                        <h3 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight">About <br/><span class="text-gradient-gold">Appledassa.</span></h3>
+                        
+                        <div class="space-y-6 text-gray-300 text-lg font-light leading-relaxed">
+                            <p>
+                                <strong class="font-semibold text-white">I’m not just someone who sells phones</strong> — I’m someone who truly loves this field and values the trust people place in me. What started as a passion for technology from a young age has now become a journey built around Quality, Responsibility, and Trust.
+                            </p>
+                            <p>
+                                If someone hands me a phone for repair, I always try to complete the job as cleanly and professionally as possible. I never claim that I know everything — but every device that comes to me is handled with honesty and the intention of giving the best result.
+                            </p>
+                            <p>
+                                If there’s something beyond my ability, I don’t hide it or mislead customers. I connect them with the right specialists to make sure they are not left helpless.
+                            </p>
+                            <div class="relative p-6 mt-8 rounded-2xl glass-card border-l-4 border-l-gold">
+                                <i class="fa-solid fa-quote-left absolute top-4 right-6 text-4xl text-white/5"></i>
+                                <p class="text-white font-medium italic text-xl">
+                                    "When someone comes to me for a service, I want them to leave satisfied, confident, and happy with the result."
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-12 pt-8 border-t border-white/10 flex items-center justify-between">
+                            <div class="flex items-center gap-6">
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-gold to-gold-dark text-black flex items-center justify-center text-2xl font-black shadow-[0_0_30px_rgba(212,175,55,0.4)] ring-4 ring-black">
+                                    AD
+                                </div>
+                                <div>
+                                    <h4 class="text-3xl font-black text-white">Apple Dassa</h4>
+                                    <p class="text-gold text-sm tracking-[0.2em] font-bold uppercase mt-1">Founder & Technician</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-1 lg:order-2 fade-up relative">
+                        <div class="aspect-[4/5] rounded-[3rem] bg-black overflow-hidden relative shadow-[0_30px_60px_rgba(0,0,0,0.8)] border border-white/10 group">
+                            <!-- Overlay tint -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-gold/20 to-transparent group-hover:opacity-0 transition duration-1000 z-10 mix-blend-overlay"></div>
+                            
+                            <img src="https://images.unsplash.com/photo-1588702545922-e2202ac4ba77?q=80&w=1200&auto=format&fit=crop" alt="Premium Tech Setup" class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition duration-1000 scale-110 group-hover:scale-100">
+                            
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent z-20"></div>
+                            <div class="absolute bottom-12 left-12 right-12 z-30">
+                                <div class="w-16 h-1.5 bg-gold mb-6 rounded-full shadow-[0_0_15px_rgba(212,175,55,0.8)]"></div>
+                                <h3 class="text-white text-4xl font-bold leading-tight drop-shadow-lg">Building this journey through trust & responsibility.</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-32 relative">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gold/10 via-black to-black z-0"></div>
+            
+            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-up">
+                <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Connect With Us</h2>
+                <h3 class="text-5xl md:text-7xl font-bold text-white tracking-tight mb-6">Get in <span class="text-gradient-gold">Touch.</span></h3>
+                <p class="text-xl text-gray-400 mb-16 font-light">We are here to help you with all your premium device needs.</p>
+                
+                <div class="grid sm:grid-cols-2 gap-8 max-w-3xl mx-auto mb-16">
+                    <a href="tel:0706508449" class="glass-card p-10 rounded-[2rem] flex flex-col items-center group overflow-hidden relative">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-gold blur-[50px] opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                        <div class="w-20 h-20 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-3xl text-white mb-6 group-hover:bg-gold group-hover:text-black group-hover:scale-110 group-hover:border-gold transition-all duration-500 shadow-xl">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <h4 class="font-bold text-2xl text-white mb-2">Call Us</h4>
+                        <p class="text-gold text-xl tracking-widest font-medium">070 650 8449</p>
+                    </a>
+                    
+                    <a href="mailto:appledassa@gmail.com" class="glass-card p-10 rounded-[2rem] flex flex-col items-center group overflow-hidden relative">
+                        <div class="absolute top-0 left-0 w-32 h-32 bg-gold blur-[50px] opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                        <div class="w-20 h-20 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-3xl text-white mb-6 group-hover:bg-gold group-hover:text-black group-hover:scale-110 group-hover:border-gold transition-all duration-500 shadow-xl">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <h4 class="font-bold text-2xl text-white mb-2">Email</h4>
+                        <p class="text-gray-300 hover:text-gold transition text-lg">appledassa@gmail.com</p>
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-8">
+                    <a href="https://wa.me/94706508449" target="_blank" class="w-20 h-20 bg-white/5 border border-white/10 text-white rounded-full flex items-center justify-center text-3xl hover:bg-[#25D366] hover:border-[#25D366] hover:-translate-y-3 transition-all duration-300 shadow-[0_10px_20px_rgba(0,0,0,0.5)] group relative">
+                        <div class="absolute inset-0 rounded-full bg-[#25D366] blur-xl opacity-0 group-hover:opacity-40 transition-opacity"></div>
+                        <i class="fa-brands fa-whatsapp relative z-10 group-hover:scale-110 transition"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@appledassa?_r=1&_t=ZS-96SNXcCVErn" target="_blank" class="w-20 h-20 bg-white/5 border border-white/10 text-white rounded-full flex items-center justify-center text-3xl hover:bg-[#00f2fe] hover:text-black hover:border-[#00f2fe] hover:-translate-y-3 transition-all duration-300 shadow-[0_10px_20px_rgba(0,0,0,0.5)] group relative">
+                        <div class="absolute inset-0 rounded-full bg-[#00f2fe] blur-xl opacity-0 group-hover:opacity-40 transition-opacity"></div>
+                        <i class="fa-brands fa-tiktok relative z-10 group-hover:scale-110 transition"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/1CMuqgVfvr/?mibextid=wwXIfr" target="_blank" class="w-20 h-20 bg-white/5 border border-white/10 text-white rounded-full flex items-center justify-center text-3xl hover:bg-[#1877F2] hover:border-[#1877F2] hover:-translate-y-3 transition-all duration-300 shadow-[0_10px_20px_rgba(0,0,0,0.5)] group relative">
+                        <div class="absolute inset-0 rounded-full bg-[#1877F2] blur-xl opacity-0 group-hover:opacity-40 transition-opacity"></div>
+                        <i class="fa-brands fa-facebook-f relative z-10 group-hover:scale-110 transition"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-500 py-16 border-t border-white/5 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-4 text-white font-black text-2xl tracking-[0.2em] group cursor-pointer" onclick="scrollToSection('home')">
+                    <div class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-white via-gold to-white group-hover:scale-105 transition-transform">APPLEDASSA</div>
+                </div>
+                <div class="text-sm font-light tracking-wide">
+                    © 2026 Appledassa. Quality, Responsibility & Trust.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Action Button -->
+    <a href="https://wa.me/94706508449" target="_blank" class="floating-widget w-16 h-16 bg-gradient-to-tr from-[#128C7E] to-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-[0_10px_25px_rgba(37,211,102,0.5)] hover:scale-110 transition-transform duration-300 border-2 border-white/20 z-[100]">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const offsetTop = section.offsetTop - 80; // Adjust for fixed header
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Scroll Animation Observer (Fade Up)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(element => {
+            observer.observe(element);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const body = document.getElementById('main-body');
+            const splash = document.getElementById('splash-screen');
+            
+            // Typewriter Effect Logic for Logo
+            const textToType = "Apple Dassa Official Web Site";
+            const typewriterElements = document.querySelectorAll('.typewriter-logo');
+            
+            typewriterElements.forEach(el => {
+                let typeIndex = 0;
+                let isDeleting = false;
+                
+                function typeEffect() {
+                    const currentText = textToType.substring(0, typeIndex);
+                    el.textContent = currentText;
+                    
+                    let speed = 100; // Normal typing speed
+                    
+                    if (isDeleting) {
+                        speed = 40; // Faster deleting speed
+                        typeIndex--;
+                    } else {
+                        typeIndex++;
+                    }
+                    
+                    if (!isDeleting && typeIndex === textToType.length + 1) {
+                        isDeleting = true;
+                        speed = 3000; // Pause at the end before deleting
+                    } else if (isDeleting && typeIndex === 0) {
+                        isDeleting = false;
+                        speed = 1500; // Pause at the start before typing again
+                    }
+                    
+                    setTimeout(typeEffect, speed);
+                }
+                
+                // Start typing after splash screen disappears
+                setTimeout(typeEffect, 3000);
+            });
+
+            // Step 1: Start text and line animation smoothly
+            setTimeout(() => {
+                document.getElementById('splash-apple').classList.remove('translate-y-[120%]');
+                document.getElementById('splash-dassa').classList.remove('translate-y-[120%]');
+                document.getElementById('splash-glow').classList.replace('opacity-0', 'opacity-30');
+                document.getElementById('splash-line').classList.replace('w-0', 'w-[80vw]');
+                document.getElementById('splash-line').classList.add('md:w-96');
+            }, 300);
+
+            // Step 2: Fade out splash screen and reveal content
+            setTimeout(() => {
+                splash.style.opacity = '0';
+                splash.style.transform = 'scale(1.05)';
+                splash.style.pointerEvents = 'none';
+                
+                // Allow scrolling again
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    body.classList.remove('overflow-hidden');
+                }, 1000);
+            }, 3200); // 3.2 seconds duration for the premium feel
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-[0_10px_30px_rgba(0,0,0,0.5)]');
+                nav.style.background = 'rgba(3, 3, 3, 0.9)';
+            } else {
+                nav.classList.remove('shadow-[0_10px_30px_rgba(0,0,0,0.5)]');
+                nav.style.background = 'rgba(3, 3, 3, 0.6)';
+            }
+        });
+    </script>
+</body>
+</html>
