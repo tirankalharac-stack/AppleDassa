@@ -390,64 +390,93 @@
                     </div>
                 </div>
 
-                <!-- NEW: Ultra-Premium Realistic Floating iPhone 17 Pro Max (BACK VIEW) -->
-                <div class="relative w-full h-[500px] md:h-[700px] flex justify-center items-center mt-10 lg:mt-0 perspective-container">
+                <!-- NEW: Hyper-Realistic Interactive 3D Titanium iPhone (BACK VIEW) -->
+                <div class="relative w-full h-[500px] md:h-[700px] flex justify-center items-center mt-10 lg:mt-0 perspective-container" id="hero-interactive-area">
                     <!-- Intense Glowing aura behind the phone -->
                     <div class="absolute inset-0 bg-gold blur-[100px] opacity-20 rounded-full mix-blend-screen pointer-events-none animate-pulse"></div>
                     
-                    <!-- MASTERPIECE: Realistic Floating Phone Mockup (Back Side) -->
-                    <div class="relative w-[240px] md:w-[320px] h-[490px] md:h-[660px] premium-phone-mockup z-20">
-                        <!-- Titanium Edge Reflection -->
-                        <div class="absolute top-0 left-0 w-full h-full rounded-[3.5rem] bg-gradient-to-tr from-white/20 to-transparent pointer-events-none border border-gold/40 z-50"></div>
+                    <!-- WRAPPER FOR FLOAT ANIMATION -->
+                    <div class="animate-float" style="perspective: 1500px; transform-style: preserve-3d;">
                         
-                        <!-- Back Face (Titanium Finish) -->
-                        <div class="w-full h-full rounded-[3.1rem] bg-gradient-to-br from-[#1a1a1c] via-[#0f0f11] to-[#1a1a1c] relative border border-gray-700/50 shadow-[inset_0_0_10px_rgba(0,0,0,0.8)] overflow-hidden">
+                        <!-- MASTERPIECE: Hyper-Realistic 3D Interactive Phone Mockup (GOLD EDITION) -->
+                        <div id="hero-phone" class="relative w-[260px] md:w-[340px] h-[530px] md:h-[690px] z-20 transition-transform duration-200 ease-out" style="transform-style: preserve-3d;">
                             
-                            <!-- Apple Logo -->
-                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/50 drop-shadow-[0_0_2px_rgba(255,255,255,0.3)]">
-                                <i class="fa-brands fa-apple text-5xl md:text-6xl"></i>
+                            <!-- Gold Titanium Edge Frame -->
+                            <div class="absolute inset-0 rounded-[3.5rem] md:rounded-[4rem] bg-gradient-to-tr from-[#c29c53] via-[#f7e6ad] to-[#a37d35] shadow-[inset_0_0_0_2px_#deb866,inset_0_0_0_7px_#000,0_30px_60px_rgba(0,0,0,0.9)] border-[3px] border-[#deb866]/50">
+                                
+                                <!-- Back Glass (Frosted Gold Texture) -->
+                                <div class="absolute inset-[7px] rounded-[3.1rem] md:rounded-[3.6rem] bg-gradient-to-br from-[#e8d59b] via-[#d6c285] to-[#c2a965] shadow-[inset_0_0_25px_rgba(255,255,255,0.1)] overflow-hidden flex items-center justify-center">
+
+                                    <!-- Apple Logo (Reflective Gold) -->
+                                    <i class="fa-brands fa-apple text-6xl md:text-7xl absolute transition-transform duration-300" style="background: linear-gradient(135deg, #fffcf2 0%, #cba752 50%, #876722 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.3)); transform: translateZ(10px);"></i>
+
+                                    <!-- Camera Island (Pro System - Hyper Realistic based on photo) -->
+                                    <!-- Camera Island (Pro System - Perfected Layout based on blueprint) -->
+                                    <div class="absolute top-5 left-5 md:top-8 md:left-8 w-[110px] h-[110px] md:w-[150px] md:h-[150px] rounded-[2.5rem] md:rounded-[3.2rem] bg-gradient-to-br from-[#ebdca7] to-[#ccb77c] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6),10px_15px_30px_rgba(0,0,0,0.4)] border border-[#e0cb94]/50" style="transform: translateZ(15px); transform-style: preserve-3d;">
+                                        
+                                        <!-- Lens 1 (Top Left) -->
+                                        <div class="absolute top-2.5 left-2.5 md:top-3 md:left-3 w-[44px] h-[44px] md:w-[60px] md:h-[60px] rounded-full bg-gradient-to-br from-[#fffcdd] via-[#dcae44] to-[#7a5c18] p-[2px] md:p-[3px] shadow-[0_6px_12px_rgba(0,0,0,0.5),inset_0_1px_3px_rgba(255,255,255,0.9)]" style="transform: translateZ(6px);">
+                                            <!-- Lens Dark Glass -->
+                                            <div class="w-full h-full rounded-full bg-[#08080a] shadow-[inset_0_3px_8px_rgba(0,0,0,1)] border-[1.5px] border-black flex items-center justify-center relative overflow-hidden">
+                                                <!-- Inner Sensor & AR Coating Reflection -->
+                                                <div class="w-[50%] h-[50%] rounded-full bg-gradient-to-br from-[#12182b] via-[#050510] to-[#170a1a] relative shadow-[inset_0_0_5px_rgba(0,0,0,0.8),0_0_2px_rgba(255,255,255,0.05)] border border-[#1a1a24]">
+                                                    <div class="absolute top-[15%] left-[20%] w-[35%] h-[35%] bg-blue-400/25 rounded-full blur-[1px]"></div>
+                                                    <div class="absolute bottom-[20%] right-[15%] w-[45%] h-[45%] bg-purple-500/15 rounded-full blur-[1.5px]"></div>
+                                                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[35%] h-[35%] bg-[#020202] rounded-full shadow-[inset_0_0_3px_rgba(100,150,255,0.2)]"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Lens 2 (Bottom Left) -->
+                                        <div class="absolute bottom-2.5 left-2.5 md:bottom-3 md:left-3 w-[44px] h-[44px] md:w-[60px] md:h-[60px] rounded-full bg-gradient-to-br from-[#fffcdd] via-[#dcae44] to-[#7a5c18] p-[2px] md:p-[3px] shadow-[0_6px_12px_rgba(0,0,0,0.5),inset_0_1px_3px_rgba(255,255,255,0.9)]" style="transform: translateZ(6px);">
+                                            <div class="w-full h-full rounded-full bg-[#08080a] shadow-[inset_0_3px_8px_rgba(0,0,0,1)] border-[1.5px] border-black flex items-center justify-center relative overflow-hidden">
+                                                <div class="w-[50%] h-[50%] rounded-full bg-gradient-to-br from-[#12182b] via-[#050510] to-[#170a1a] relative shadow-[inset_0_0_5px_rgba(0,0,0,0.8),0_0_2px_rgba(255,255,255,0.05)] border border-[#1a1a24]">
+                                                    <div class="absolute top-[15%] left-[20%] w-[35%] h-[35%] bg-blue-400/25 rounded-full blur-[1px]"></div>
+                                                    <div class="absolute bottom-[20%] right-[15%] w-[45%] h-[45%] bg-purple-500/15 rounded-full blur-[1.5px]"></div>
+                                                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[35%] h-[35%] bg-[#020202] rounded-full shadow-[inset_0_0_3px_rgba(100,150,255,0.2)]"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Lens 3 (Center Right) -->
+                                        <div class="absolute top-1/2 -translate-y-1/2 right-2.5 md:right-3 w-[44px] h-[44px] md:w-[60px] md:h-[60px] rounded-full bg-gradient-to-br from-[#fffcdd] via-[#dcae44] to-[#7a5c18] p-[2px] md:p-[3px] shadow-[0_6px_12px_rgba(0,0,0,0.5),inset_0_1px_3px_rgba(255,255,255,0.9)]" style="transform: translateZ(6px);">
+                                            <div class="w-full h-full rounded-full bg-[#08080a] shadow-[inset_0_3px_8px_rgba(0,0,0,1)] border-[1.5px] border-black flex items-center justify-center relative overflow-hidden">
+                                                <div class="w-[50%] h-[50%] rounded-full bg-gradient-to-br from-[#12182b] via-[#050510] to-[#170a1a] relative shadow-[inset_0_0_5px_rgba(0,0,0,0.8),0_0_2px_rgba(255,255,255,0.05)] border border-[#1a1a24]">
+                                                    <div class="absolute top-[15%] left-[20%] w-[35%] h-[35%] bg-blue-400/25 rounded-full blur-[1px]"></div>
+                                                    <div class="absolute bottom-[20%] right-[15%] w-[45%] h-[45%] bg-purple-500/15 rounded-full blur-[1.5px]"></div>
+                                                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[35%] h-[35%] bg-[#020202] rounded-full shadow-[inset_0_0_3px_rgba(100,150,255,0.2)]"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Flash (Top Right) -->
+                                        <div class="absolute top-3.5 right-4 md:top-5 md:right-6 w-[18px] h-[18px] md:w-[24px] md:h-[24px] rounded-full bg-gradient-to-br from-[#fcf7ed] to-[#d6cbb1] shadow-[inset_0_1px_3px_rgba(0,0,0,0.3),0_2px_5px_rgba(0,0,0,0.1)] border border-[#d6c188] flex items-center justify-center" style="transform: translateZ(3px);">
+                                            <!-- Inner flash ring -->
+                                            <div class="w-[60%] h-[60%] rounded-full bg-gradient-to-b from-[#fffae6] to-[#e8cf84] shadow-[inset_0_0_4px_rgba(0,0,0,0.2)] flex items-center justify-center relative overflow-hidden">
+                                                <div class="absolute inset-0 bg-[repeating-radial-gradient(circle_at_center,transparent,transparent_1px,rgba(0,0,0,0.05)_1px,rgba(0,0,0,0.05)_2px)]"></div>
+                                                <div class="w-[40%] h-[40%] bg-yellow-100 rounded-full shadow-[0_0_5px_#fff]"></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- LiDAR (Bottom Right) -->
+                                        <div class="absolute bottom-3.5 right-4 md:bottom-5 md:right-6 w-[18px] h-[18px] md:w-[24px] md:h-[24px] rounded-full bg-[#111] shadow-[inset_0_2px_5px_rgba(0,0,0,0.9)] border border-[#a89052] flex items-center justify-center" style="transform: translateZ(3px);">
+                                            <div class="w-2 h-2 md:w-3 md:h-3 rounded-full bg-red-900/40 shadow-[inset_0_0_2px_black]"></div>
+                                        </div>
+                                        
+                                        <!-- Mic Hole -->
+                                        <div class="absolute bottom-10 right-2 md:bottom-12 md:right-3 w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-black shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)] border border-[#b8a05c]"></div>
+                                    </div>
+
+                                    <!-- Dynamic Light Reflection (Glare) on back glass -->
+                                    <div id="hero-glare" class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent w-[200%] h-[200%] -translate-x-1/2 -translate-y-1/2 rotate-[-35deg] pointer-events-none transition-transform duration-100 ease-out mix-blend-overlay"></div>
+                                </div>
+                                
+                                <!-- Physical Side Buttons (Gold Finish) -->
+                                <div class="absolute top-32 right-[-4px] w-[4px] h-[50px] md:h-[70px] bg-gradient-to-b from-[#a37d35] via-[#f7e6ad] to-[#a37d35] rounded-r-[3px] shadow-[2px_0_5px_rgba(0,0,0,0.7)] border-y border-[#8a6e35]"></div>
+                                <div class="absolute top-24 left-[-4px] w-[4px] h-[40px] md:h-[50px] bg-gradient-to-b from-[#a37d35] via-[#f7e6ad] to-[#a37d35] rounded-l-[3px] shadow-[-2px_0_5px_rgba(0,0,0,0.7)] border-y border-[#8a6e35]"></div>
+                                <div class="absolute top-40 md:top-44 left-[-4px] w-[4px] h-[40px] md:h-[50px] bg-gradient-to-b from-[#a37d35] via-[#f7e6ad] to-[#a37d35] rounded-l-[3px] shadow-[-2px_0_5px_rgba(0,0,0,0.7)] border-y border-[#8a6e35]"></div>
+                                <div class="absolute top-12 md:top-14 left-[-4px] w-[4px] h-[25px] md:h-[30px] bg-gradient-to-b from-[#a37d35] via-[#f7e6ad] to-[#a37d35] rounded-l-[3px] shadow-[-2px_0_5px_rgba(0,0,0,0.7)] border-y border-[#8a6e35]"></div>
                             </div>
-                            
-                            <!-- Pro Camera System Island -->
-                            <div class="absolute top-5 left-5 md:top-7 md:left-7 w-[100px] md:w-[140px] h-[100px] md:h-[140px] bg-gradient-to-br from-gray-700/30 to-black/60 rounded-[2.5rem] border border-white/10 shadow-[0_10px_20px_rgba(0,0,0,0.5)] backdrop-blur-md">
-                                
-                                <!-- Top Left Lens -->
-                                <div class="absolute top-2 left-2 md:top-3 md:left-3 w-[40px] md:w-[55px] h-[40px] md:h-[55px] rounded-full bg-[#050505] border-2 border-gray-600/50 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_5px_10px_rgba(0,0,0,0.5)] flex items-center justify-center">
-                                    <div class="w-4 md:w-6 h-4 md:h-6 rounded-full bg-gradient-to-br from-[#1a1a2e] to-[#000] shadow-[inset_0_0_5px_rgba(100,150,255,0.3)] border border-white/5 relative overflow-hidden">
-                                         <div class="absolute top-1 left-1 w-2 h-2 rounded-full bg-white/20 blur-[1px]"></div>
-                                         <div class="absolute bottom-1 right-1 w-1 h-1 rounded-full bg-blue-400/20 blur-[1px]"></div>
-                                    </div>
-                                </div>
-                                
-                                <!-- Bottom Left Lens -->
-                                <div class="absolute bottom-2 left-2 md:bottom-3 md:left-3 w-[40px] md:w-[55px] h-[40px] md:h-[55px] rounded-full bg-[#050505] border-2 border-gray-600/50 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_5px_10px_rgba(0,0,0,0.5)] flex items-center justify-center">
-                                    <div class="w-4 md:w-6 h-4 md:h-6 rounded-full bg-gradient-to-br from-[#1a1a2e] to-[#000] shadow-[inset_0_0_5px_rgba(100,150,255,0.3)] border border-white/5 relative overflow-hidden">
-                                         <div class="absolute top-1 left-1 w-2 h-2 rounded-full bg-white/20 blur-[1px]"></div>
-                                         <div class="absolute bottom-1 right-1 w-1 h-1 rounded-full bg-blue-400/20 blur-[1px]"></div>
-                                    </div>
-                                </div>
-                                
-                                <!-- Center Right Lens -->
-                                <div class="absolute top-1/2 -translate-y-1/2 right-2 md:right-3 w-[40px] md:w-[55px] h-[40px] md:h-[55px] rounded-full bg-[#050505] border-2 border-gray-600/50 shadow-[inset_0_0_8px_rgba(255,255,255,0.1),0_5px_10px_rgba(0,0,0,0.5)] flex items-center justify-center">
-                                    <div class="w-4 md:w-6 h-4 md:h-6 rounded-full bg-gradient-to-br from-[#1a1a2e] to-[#000] shadow-[inset_0_0_5px_rgba(100,150,255,0.3)] border border-white/5 relative overflow-hidden">
-                                        <div class="absolute top-1 left-1 w-2 h-2 rounded-full bg-white/20 blur-[1px]"></div>
-                                        <div class="absolute bottom-1 right-1 w-1 h-1 rounded-full bg-blue-400/20 blur-[1px]"></div>
-                                    </div>
-                                </div>
-                                
-                                <!-- LiDAR Scanner -->
-                                <div class="absolute bottom-4 right-4 md:bottom-6 md:right-5 w-4 md:w-6 h-4 md:h-6 rounded-full bg-[#0a0a0a] border border-gray-700/50 shadow-[inset_0_0_5px_rgba(0,0,0,1)] flex items-center justify-center">
-                                     <div class="w-1.5 h-1.5 rounded-full bg-red-900/30"></div>
-                                </div>
-                                
-                                <!-- True Tone Flash -->
-                                <div class="absolute top-4 right-4 md:top-6 md:right-5 w-3 md:w-5 h-3 md:h-5 rounded-full bg-gradient-to-tr from-yellow-100 to-white border border-gray-300/50 shadow-[0_0_8px_rgba(255,255,200,0.6)] flex items-center justify-center">
-                                    <div class="w-1 h-1 rounded-full bg-yellow-400/50 blur-[1px]"></div>
-                                </div>
-                            </div>
-                            
-                            <!-- Diagonal Glare on Back Glass -->
-                            <div class="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-gradient-to-b from-white/10 via-white/5 to-transparent transform rotate-[35deg] pointer-events-none mix-blend-screen opacity-50"></div>
                         </div>
                     </div>
                 </div>
@@ -1112,6 +1141,52 @@
                 nav.style.background = 'rgba(3, 3, 3, 0.6)';
             }
         });
+
+        // ==========================================
+        // 3D Interactive iPhone Tilt Logic
+        // ==========================================
+        const heroArea = document.getElementById('hero-interactive-area');
+        const heroPhone = document.getElementById('hero-phone');
+        const heroGlare = document.getElementById('hero-glare');
+        
+        if (heroArea && heroPhone) {
+            heroArea.addEventListener('mousemove', (e) => {
+                // Disable complex JS physics on mobile to keep it smooth
+                if (window.innerWidth < 768) return; 
+                
+                const rect = heroArea.getBoundingClientRect();
+                const x = e.clientX - rect.left; 
+                const y = e.clientY - rect.top;  
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // Calculate max rotation limits (18 degrees)
+                const rotateX = ((y - centerY) / centerY) * -18; 
+                const rotateY = ((x - centerX) / centerX) * 18;
+                
+                // Apply 3D rotation to the phone
+                heroPhone.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                
+                // Move the glass reflection glare dynamically based on mouse position
+                if(heroGlare) {
+                    const glareX = ((x - centerX) / centerX) * 60 - 50; // -50 centers it originally
+                    const glareY = ((y - centerY) / centerY) * 60 - 50;
+                    heroGlare.style.transform = `translate(${glareX}%, ${glareY}%) rotate(-35deg)`;
+                }
+            });
+            
+            heroArea.addEventListener('mouseleave', () => {
+                if (window.innerWidth < 768) return;
+                
+                // Reset rotation smoothly when mouse leaves
+                heroPhone.style.transform = `rotateX(0deg) rotateY(0deg)`;
+                
+                if(heroGlare) {
+                    heroGlare.style.transform = `translate(-50%, -50%) rotate(-35deg)`;
+                }
+            });
+        }
     </script>
 </body>
 </html>
