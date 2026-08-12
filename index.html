@@ -1150,8 +1150,9 @@
         const heroGlare = document.getElementById('hero-glare');
         
         if (heroArea && heroPhone) {
+            // --- 1. Desktop Mouse Interactive Logic ---
             heroArea.addEventListener('mousemove', (e) => {
-                // Disable complex JS physics on mobile to keep it smooth
+                // Disable complex JS mouse physics on mobile to keep it smooth
                 if (window.innerWidth < 768) return; 
                 
                 const rect = heroArea.getBoundingClientRect();
@@ -1186,6 +1187,70 @@
                     heroGlare.style.transform = `translate(-50%, -50%) rotate(-35deg)`;
                 }
             });
+
+            // --- 2. Mobile Gyroscope (Tilt) Logic ---
+            let initialBeta = null;
+            let initialGamma = null;
+            let gyroEnabled = false;
+
+            function handleOrientation(event) {
+                // Only run this on mobile devices
+                if (window.innerWidth >= 768) return; 
+                
+                let beta = event.beta;   // x axis (front/back tilt)
+                let gamma = event.gamma; // y axis (left/right tilt)
+                
+                if (beta === null || gamma === null) return;
+
+                // Set initial resting position as the "zero point" on first read
+                if (initialBeta === null) initialBeta = beta;
+                if (initialGamma === null) initialGamma = gamma;
+
+                let deltaX = beta - initialBeta;
+                let deltaY = gamma - initialGamma;
+
+                // Constrain rotation to avoid flipping or wild spinning (max 25 degrees)
+                deltaX = Math.max(-25, Math.min(25, deltaX));
+                deltaY = Math.max(-25, Math.min(25, deltaY));
+
+                const rotateX = deltaX * -1; // Invert X for natural tilt feel
+                const rotateY = deltaY;
+
+                // Apply rotation
+                heroPhone.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                
+                // Apply subtle glare movement
+                if(heroGlare) {
+                    const glareX = (deltaY / 25) * 40 - 50; 
+                    const glareY = (deltaX / 25) * 40 - 50;
+                    heroGlare.style.transform = `translate(${glareX}%, ${glareY}%) rotate(-35deg)`;
+                }
+            }
+
+            // Function to request permission and enable gyro
+            function enableGyro() {
+                if (gyroEnabled) return; // Stop if already enabled
+                
+                // iOS 13+ requires explicit permission via a user action (click/touch)
+                if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    DeviceOrientationEvent.requestPermission()
+                        .then(permissionState => {
+                            if (permissionState === 'granted') {
+                                window.addEventListener('deviceorientation', handleOrientation);
+                                gyroEnabled = true;
+                            }
+                        })
+                        .catch(console.error);
+                } else {
+                    // For Android and older iOS devices, it just works
+                    window.addEventListener('deviceorientation', handleOrientation);
+                    gyroEnabled = true;
+                }
+            }
+
+            // Trigger the gyro enabler on the very first tap/scroll anywhere on the page
+            document.body.addEventListener('click', enableGyro, { once: true });
+            document.body.addEventListener('touchstart', enableGyro, { once: true });
         }
     </script>
 </body>
