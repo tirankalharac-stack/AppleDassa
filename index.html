@@ -59,6 +59,7 @@
             opacity: 0;
             transform: translateY(40px);
             transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform; /* OPTIMIZATION: GPU Acceleration */
         }
         .fade-up.visible {
             opacity: 1;
@@ -99,9 +100,21 @@
         .glass-card:hover {
             border-color: rgba(212, 175, 55, 0.8);
             background: rgba(212, 175, 55, 0.08);
-            box-shadow: 0 20px 50px -10px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 50px -10px rgba(212, 175, 55, 0.3), inset 0 0 20px rgba(212, 175, 55, 0.1);
             transform: translateY(-12px) scale(1.03);
             z-index: 10;
+        }
+
+        /* Ultimate Text Gradients with Shimmer */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #AA8C2C 0%, #F3E5AB 25%, #D4AF37 50%, #F3E5AB 75%, #AA8C2C 100%);
+            background-size: 200% auto;
+            color: #000;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text;
+            animation: shine 4s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
         }
 
         /* NEW: Ultra Premium Floating Phone Effect (Replaced 360 spin) */
@@ -194,6 +207,7 @@
         }
         .animate-float {
             animation: float 6s ease-in-out infinite;
+            will-change: transform; /* OPTIMIZATION */
         }
 
         /* Glowing Premium Button */
@@ -222,6 +236,63 @@
             box-shadow: 0 0 30px rgba(212, 175, 55, 0.6), inset 0 0 10px rgba(255,255,255,0.5);
             transform: scale(1.08);
             letter-spacing: 1px;
+        }
+        
+        /* NEW: Button Sweep Shine */
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -60%;
+            width: 20%; height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+            transform: rotate(45deg);
+            animation: sweepLight 3s infinite;
+            pointer-events: none;
+        }
+        @keyframes sweepLight {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* NEW: Ambient Background Movement */
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1) translateZ(0); }
+            33% { transform: translate(30px, -50px) scale(1.1) translateZ(0); }
+            66% { transform: translate(-20px, 20px) scale(0.9) translateZ(0); }
+            100% { transform: translate(0, 0) scale(1) translateZ(0); }
+        }
+        /* OPTIMIZATION: Replaced heavy CPU 'blur' filter with 0-cost GPU radial gradients */
+        .bg-orb-1 { 
+            animation: drift 15s ease-in-out infinite; 
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.2) 0%, transparent 70%) !important;
+            filter: none !important;
+            will-change: transform;
+        }
+        .bg-orb-2 { 
+            animation: drift 20s ease-in-out infinite reverse; 
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%) !important;
+            filter: none !important;
+            will-change: transform;
+        }
+        .bg-orb-3 { 
+            animation: drift 18s ease-in-out infinite 2s; 
+            background: radial-gradient(circle, rgba(170, 140, 44, 0.2) 0%, transparent 70%) !important;
+            filter: none !important;
+            will-change: transform;
+        }
+        
+        /* NEW: Animated Grid Background (Hardware Accelerated) */
+        @keyframes scrollGrid {
+            0% { transform: translateY(0) translateZ(0); }
+            100% { transform: translateY(40px) translateZ(0); }
+        }
+        .hero-grid {
+            position: absolute;
+            top: -40px; left: 0; right: 0; bottom: -40px; /* Oversized for smooth translate */
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAwIDEwIEwgNDAgMTAgTSAxMCAwIEwgMTAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+');
+            animation: scrollGrid 3s linear infinite;
+            will-change: transform;
         }
 
         /* Pill Hover Glow - Upgraded for Pro Look */
@@ -301,9 +372,9 @@
     </div>
 
     <!-- Background Ambient Glows (Enhanced) -->
-    <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-purple-600 rounded-full mix-blend-screen filter blur-[150px] opacity-20 pointer-events-none z-0 animate-pulse"></div>
-    <div class="fixed bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-cyan-500 rounded-full mix-blend-screen filter blur-[180px] opacity-15 pointer-events-none z-0 animate-pulse" style="animation-delay: 2s;"></div>
-    <div class="fixed top-[40%] left-[60%] w-[30vw] h-[30vw] bg-gold-dark rounded-full mix-blend-screen filter blur-[150px] opacity-20 pointer-events-none z-0"></div>
+    <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-purple-600 rounded-full mix-blend-screen filter blur-[150px] opacity-20 pointer-events-none z-0 bg-orb-1"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-cyan-500 rounded-full mix-blend-screen filter blur-[180px] opacity-15 pointer-events-none z-0 bg-orb-2"></div>
+    <div class="fixed top-[40%] left-[60%] w-[30vw] h-[30vw] bg-gold-dark rounded-full mix-blend-screen filter blur-[150px] opacity-20 pointer-events-none z-0 bg-orb-3"></div>
 
     <!-- Navigation Bar -->
     <nav class="glass-nav fixed w-full z-50 top-0 transition-all duration-300">
@@ -361,7 +432,7 @@
         <!-- Hero Section -->
         <section id="home" class="relative min-h-screen flex items-center justify-center pt-28 pb-10 overflow-hidden">
             <!-- Grid Background Pattern -->
-            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAwIDEwIEwgNDAgMTAgTSAxMCAwIEwgMTAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] z-0"></div>
+            <div class="absolute inset-0 hero-grid z-0"></div>
             
             <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center mt-10">
                 
@@ -1143,16 +1214,30 @@
         });
 
         // ==========================================
-        // 3D Interactive iPhone Tilt Logic
+        // 3D Interactive iPhone Tilt Logic (OPTIMIZED)
         // ==========================================
         const heroArea = document.getElementById('hero-interactive-area');
         const heroPhone = document.getElementById('hero-phone');
         const heroGlare = document.getElementById('hero-glare');
         
         if (heroArea && heroPhone) {
+            let isUpdating = false;
+            let currentRotX = 0;
+            let currentRotY = 0;
+            let currentGlareX = -50;
+            let currentGlareY = -50;
+
+            // Frame-synced render function (Removes lag)
+            function render3D() {
+                heroPhone.style.transform = `rotateX(${currentRotX}deg) rotateY(${currentRotY}deg)`;
+                if(heroGlare) {
+                    heroGlare.style.transform = `translate(${currentGlareX}%, ${currentGlareY}%) rotate(-35deg)`;
+                }
+                isUpdating = false;
+            }
+
             // --- 1. Desktop Mouse Interactive Logic ---
             heroArea.addEventListener('mousemove', (e) => {
-                // Disable complex JS mouse physics on mobile to keep it smooth
                 if (window.innerWidth < 768) return; 
                 
                 const rect = heroArea.getBoundingClientRect();
@@ -1162,29 +1247,30 @@
                 const centerX = rect.width / 2;
                 const centerY = rect.height / 2;
                 
-                // Calculate max rotation limits (18 degrees)
-                const rotateX = ((y - centerY) / centerY) * -18; 
-                const rotateY = ((x - centerX) / centerX) * 18;
+                currentRotX = ((y - centerY) / centerY) * -18; 
+                currentRotY = ((x - centerX) / centerX) * 18;
                 
-                // Apply 3D rotation to the phone
-                heroPhone.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-                
-                // Move the glass reflection glare dynamically based on mouse position
-                if(heroGlare) {
-                    const glareX = ((x - centerX) / centerX) * 60 - 50; // -50 centers it originally
-                    const glareY = ((y - centerY) / centerY) * 60 - 50;
-                    heroGlare.style.transform = `translate(${glareX}%, ${glareY}%) rotate(-35deg)`;
+                currentGlareX = ((x - centerX) / centerX) * 60 - 50;
+                currentGlareY = ((y - centerY) / centerY) * 60 - 50;
+
+                // Sync with display refresh rate
+                if (!isUpdating) {
+                    requestAnimationFrame(render3D);
+                    isUpdating = true;
                 }
             });
             
             heroArea.addEventListener('mouseleave', () => {
                 if (window.innerWidth < 768) return;
                 
-                // Reset rotation smoothly when mouse leaves
-                heroPhone.style.transform = `rotateX(0deg) rotateY(0deg)`;
+                currentRotX = 0;
+                currentRotY = 0;
+                currentGlareX = -50;
+                currentGlareY = -50;
                 
-                if(heroGlare) {
-                    heroGlare.style.transform = `translate(-50%, -50%) rotate(-35deg)`;
+                if (!isUpdating) {
+                    requestAnimationFrame(render3D);
+                    isUpdating = true;
                 }
             });
 
@@ -1194,36 +1280,31 @@
             let gyroEnabled = false;
 
             function handleOrientation(event) {
-                // Only run this on mobile devices
                 if (window.innerWidth >= 768) return; 
                 
-                let beta = event.beta;   // x axis (front/back tilt)
-                let gamma = event.gamma; // y axis (left/right tilt)
+                let beta = event.beta;   
+                let gamma = event.gamma; 
                 
                 if (beta === null || gamma === null) return;
 
-                // Set initial resting position as the "zero point" on first read
                 if (initialBeta === null) initialBeta = beta;
                 if (initialGamma === null) initialGamma = gamma;
 
                 let deltaX = beta - initialBeta;
                 let deltaY = gamma - initialGamma;
 
-                // Constrain rotation to avoid flipping or wild spinning (max 25 degrees)
                 deltaX = Math.max(-25, Math.min(25, deltaX));
                 deltaY = Math.max(-25, Math.min(25, deltaY));
 
-                const rotateX = deltaX * -1; // Invert X for natural tilt feel
-                const rotateY = deltaY;
-
-                // Apply rotation
-                heroPhone.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                currentRotX = deltaX * -1; 
+                currentRotY = deltaY;
                 
-                // Apply subtle glare movement
-                if(heroGlare) {
-                    const glareX = (deltaY / 25) * 40 - 50; 
-                    const glareY = (deltaX / 25) * 40 - 50;
-                    heroGlare.style.transform = `translate(${glareX}%, ${glareY}%) rotate(-35deg)`;
+                currentGlareX = (deltaY / 25) * 40 - 50; 
+                currentGlareY = (deltaX / 25) * 40 - 50;
+
+                if (!isUpdating) {
+                    requestAnimationFrame(render3D);
+                    isUpdating = true;
                 }
             }
 
