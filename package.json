@@ -1,1 +1,1 @@
-
+{ "name": "appledassa-store", "version": "1.0.0", "private": true, "type": "module", "description": "Appledassa storefront with Vercel Neon Postgres bookings & auth API", "dependencies": { "@neondatabase/serverless": "^1.2.2" } }
