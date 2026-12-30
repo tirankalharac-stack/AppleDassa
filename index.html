@@ -352,6 +352,43 @@
         .delay-200 { transition-delay: 200ms; }
         .delay-300 { transition-delay: 300ms; }
         .delay-400 { transition-delay: 400ms; }
+
+        /* Form Inputs & Booking/Auth Modal Styles */
+        .input-luxury {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 1rem;
+            padding: 0.85rem 1rem;
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.25s ease;
+            color-scheme: dark;
+        }
+        .input-luxury::placeholder {
+            color: #6b7280;
+        }
+        .input-luxury:focus {
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.06);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+        .input-luxury option {
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        .booking-type-btn.active {
+            border-color: #D4AF37;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.05));
+            color: #F3E5AB;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+        .modal-panel {
+            background: linear-gradient(180deg, #111111 0%, #060606 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9), 0 0 40px rgba(212, 175, 55, 0.08);
+        }
     </style>
 </head>
 <body class="antialiased flex flex-col min-h-screen overflow-hidden" id="main-body">
@@ -382,28 +419,37 @@
             <div class="flex justify-between items-center h-20">
                 <!-- Logo Image -->
                 <div class="flex-shrink-0 flex items-center cursor-pointer group" onclick="scrollToSection('home')">
-                    <div class="text-lg md:text-xl font-black uppercase tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-white via-gold to-white bg-[length:200%_auto] flex items-center min-w-[280px]">
+                    <div class="text-base sm:text-lg xl:text-xl font-black uppercase tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-white via-gold to-white bg-[length:200%_auto] flex items-center lg:min-w-[240px]">
                         <span class="typewriter-logo"></span><span class="text-gold font-light animate-[ping_1s_infinite] ml-1">|</span>
                     </div>
                 </div>
                 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-8 items-center">
-                    <button onclick="scrollToSection('home')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Home</button>
-                    <button onclick="scrollToSection('services')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Services</button>
-                    <button onclick="scrollToSection('inventory')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Devices</button>
-                    <button onclick="scrollToSection('repairs')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Repairs</button>
-                    <button onclick="scrollToSection('why-us')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Why Us</button>
-                    <button onclick="scrollToSection('reviews')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">Reviews</button>
-                    <button onclick="scrollToSection('about')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">About</button>
-                    <button onclick="scrollToSection('news')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-110">News</button>
-                    <button onclick="scrollToSection('contact')" class="btn-gold px-7 py-3 rounded-full text-xs font-extrabold uppercase tracking-[0.2em] shadow-[0_0_15px_rgba(212,175,55,0.4)]">Contact Us</button>
+                <div class="hidden lg:flex space-x-5 xl:space-x-6 items-center">
+                    <button onclick="scrollToSection('home')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-105">Home</button>
+                    <button onclick="scrollToSection('services')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-105">Services</button>
+                    <button onclick="scrollToSection('inventory')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-105">Devices</button>
+                    <button onclick="scrollToSection('repairs')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-105">Repairs</button>
+                    <button onclick="scrollToSection('booking')" class="text-xs font-bold uppercase tracking-widest text-gold hover:text-white transition duration-300 hover:scale-105">Book Now</button>
+                    <button onclick="scrollToSection('reviews')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-105">Reviews</button>
+                    <button onclick="scrollToSection('about')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-105">About</button>
+                    <button onclick="scrollToSection('news')" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-gold transition duration-300 hover:scale-105">News</button>
+                    <!-- Auth / Account Button -->
+                    <button id="nav-auth-btn" onclick="openAccountOrAuth()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gold/40 bg-gold/10 text-gold hover:bg-gold hover:text-black text-xs font-bold uppercase tracking-widest transition-all duration-300">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="nav-auth-label">Login</span>
+                    </button>
+                    <button onclick="scrollToSection('contact')" class="btn-gold px-5 py-2.5 rounded-full text-xs font-extrabold uppercase tracking-[0.15em] shadow-[0_0_15px_rgba(212,175,55,0.4)]">Contact</button>
                 </div>
 
-                <!-- Mobile menu button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-white hover:text-gold focus:outline-none transition">
-                        <svg class="h-8 w-8 drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <!-- Mobile actions -->
+                <div class="lg:hidden flex items-center gap-3">
+                    <button id="mobile-auth-btn" onclick="openAccountOrAuth()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-gold/40 bg-gold/10 text-gold text-[11px] font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-user"></i>
+                        <span id="mobile-auth-label">Login</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-white hover:text-gold focus:outline-none transition p-1" aria-label="Toggle Menu">
+                        <svg class="h-7 w-7 drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
@@ -412,17 +458,18 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-apple-dark/95 backdrop-blur-xl border-t border-white/10 absolute w-full shadow-2xl transition-all">
+        <div id="mobile-menu" class="hidden lg:hidden bg-apple-dark/95 backdrop-blur-xl border-t border-white/10 absolute w-full shadow-2xl transition-all">
             <div class="px-4 pt-2 pb-6 space-y-1">
-                <button onclick="scrollToSection('home'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Home</button>
-                <button onclick="scrollToSection('services'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Services</button>
-                <button onclick="scrollToSection('inventory'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Devices</button>
-                <button onclick="scrollToSection('repairs'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Repairs</button>
-                <button onclick="scrollToSection('why-us'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Why Us</button>
-                <button onclick="scrollToSection('reviews'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Reviews</button>
-                <button onclick="scrollToSection('about'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">About</button>
-                <button onclick="scrollToSection('news'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">News</button>
-                <button onclick="scrollToSection('contact'); toggleMobileMenu()" class="block w-full text-left py-4 text-base font-bold text-gold hover:pl-4 transition-all">Contact Us</button>
+                <button onclick="scrollToSection('home'); toggleMobileMenu()" class="block w-full text-left py-3.5 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Home</button>
+                <button onclick="scrollToSection('services'); toggleMobileMenu()" class="block w-full text-left py-3.5 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Services</button>
+                <button onclick="scrollToSection('inventory'); toggleMobileMenu()" class="block w-full text-left py-3.5 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Devices</button>
+                <button onclick="scrollToSection('repairs'); toggleMobileMenu()" class="block w-full text-left py-3.5 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Repairs</button>
+                <button onclick="scrollToSection('booking'); toggleMobileMenu()" class="block w-full text-left py-3.5 text-base font-bold text-gold border-b border-white/5 hover:pl-4 transition-all"><i class="fa-solid fa-calendar-check mr-2"></i>Book Now</button>
+                <button onclick="scrollToSection('reviews'); toggleMobileMenu()" class="block w-full text-left py-3.5 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">Reviews</button>
+                <button onclick="scrollToSection('about'); toggleMobileMenu()" class="block w-full text-left py-3.5 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">About</button>
+                <button onclick="scrollToSection('news'); toggleMobileMenu()" class="block w-full text-left py-3.5 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all">News</button>
+                <button onclick="openAccountOrAuth(); toggleMobileMenu()" class="block w-full text-left py-3.5 text-base font-medium text-white border-b border-white/5 hover:text-gold hover:pl-4 transition-all"><i class="fa-solid fa-user-shield mr-2 text-gold"></i><span id="mobile-drawer-auth-label">Login / My Bookings</span></button>
+                <button onclick="scrollToSection('contact'); toggleMobileMenu()" class="block w-full text-left py-3.5 text-base font-bold text-gold hover:pl-4 transition-all">Contact Us</button>
             </div>
         </div>
     </nav>
@@ -455,9 +502,9 @@
                         <button onclick="scrollToSection('inventory')" class="w-full sm:w-auto btn-gold font-extrabold py-4 px-10 rounded-full flex items-center justify-center gap-3 text-sm tracking-wider">
                             EXPLORE DEVICES <i class="fa-solid fa-arrow-right"></i>
                         </button>
-                        <a href="https://wa.me/94706508449" target="_blank" class="w-full sm:w-auto bg-white/5 backdrop-blur-md text-white font-bold py-4 px-10 rounded-full border border-white/20 hover:border-gold hover:bg-gold/10 hover:text-gold transition-all duration-300 flex items-center justify-center gap-3 text-sm tracking-wider shadow-lg">
-                            <i class="fa-brands fa-whatsapp text-xl text-green-400"></i> BOOK REPAIR
-                        </a>
+                        <button onclick="startBookingFor('Repair Service', '')" class="w-full sm:w-auto bg-white/5 backdrop-blur-md text-white font-bold py-4 px-10 rounded-full border border-white/20 hover:border-gold hover:bg-gold/10 hover:text-gold transition-all duration-300 flex items-center justify-center gap-3 text-sm tracking-wider shadow-lg">
+                            <i class="fa-solid fa-calendar-check text-xl text-gold"></i> BOOK REPAIR
+                        </button>
                     </div>
                 </div>
 
@@ -701,203 +748,239 @@
             </div>
         </section>
 
-        <!-- Repair Services Detailed Section -->
-        <section id="repairs" class="py-32 relative bg-[#030303] border-t border-white/5">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16 fade-up">
-                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Our Expertise</h2>
-                    <h3 class="text-5xl md:text-7xl font-bold text-white tracking-tight">Dedicated <span class="text-gradient-gold">Repairs.</span></h3>
-                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-8 mb-12"></div>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto fade-up">
-                    <div class="glass-card p-8 rounded-[2rem] flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6 hover:border-gold transition duration-500 group fade-up delay-100">
-                        <div class="w-20 h-20 rounded-2xl bg-gold/10 border border-gold/20 text-gold flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 group-hover:bg-gold group-hover:text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)]"><i class="fa-solid fa-unlock-keyhole"></i></div>
-                        <div>
-                            <h4 class="text-white font-bold text-2xl mb-2 group-hover:text-gold transition">iPhone & Android Unlocking</h4>
-                            <p class="text-gray-400 text-base leading-relaxed">Network unlocks, carrier unlocks, passcode recovery, and complete device access restoration handled securely.</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-8 rounded-[2rem] flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6 hover:border-gold transition duration-500 group fade-up delay-200">
-                        <div class="w-20 h-20 rounded-2xl bg-gold/10 border border-gold/20 text-gold flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 group-hover:bg-gold group-hover:text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)]"><i class="fa-solid fa-bug-slash"></i></div>
-                        <div>
-                            <h4 class="text-white font-bold text-2xl mb-2 group-hover:text-gold transition">Software Fixes & Errors</h4>
-                            <p class="text-gray-400 text-base leading-relaxed">Resolving boot loops, app crashes, storage bugs, and deep OS-level issues efficiently without data loss where possible.</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-8 rounded-[2rem] flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6 hover:border-gold transition duration-500 group fade-up delay-300">
-                        <div class="w-20 h-20 rounded-2xl bg-gold/10 border border-gold/20 text-gold flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 group-hover:bg-gold group-hover:text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)]"><i class="fa-solid fa-bolt"></i></div>
-                        <div>
-                            <h4 class="text-white font-bold text-2xl mb-2 group-hover:text-gold transition">Flashing & Recovery</h4>
-                            <p class="text-gray-400 text-base leading-relaxed">Full firmware flashing, dead boot repair, and deep system recovery options for completely bricked devices.</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-8 rounded-[2rem] flex flex-col md:flex-row items-center md:items-start text-center md:text-left gap-6 hover:border-gold transition duration-500 group fade-up delay-400">
-                        <div class="w-20 h-20 rounded-2xl bg-gold/10 border border-gold/20 text-gold flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 group-hover:bg-gold group-hover:text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.2)]"><i class="fa-solid fa-arrows-rotate"></i></div>
-                        <div>
-                            <h4 class="text-white font-bold text-2xl mb-2 group-hover:text-gold transition">System Updates</h4>
-                            <p class="text-gray-400 text-base leading-relaxed">Safe and official iOS/Android version updates, stable downgrades, and patch installations.</p>
-                        </div>
+        <!-- Online Booking Section (Connected to Vercel Postgres Database) -->
+        <section id="booking" class="py-28 relative bg-[#030303] border-b border-white/5 overflow-hidden">
+            <div class="absolute top-1/2 left-[-10%] w-[500px] h-[500px] bg-gold/10 blur-[140px] rounded-full pointer-events-none"></div>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-14 fade-up">
+                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Online Reservation</h2>
+                    <h3 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">Book a <span class="text-gradient-gold">Device or Repair.</span></h3>
+                    <p class="mt-4 text-gray-400 font-light max-w-2xl mx-auto text-base sm:text-lg">
+                        Reserve your iPhone, repair appointment, or software unlock online. Your booking is saved straight into our database with a reference number.
+                    </p>
+                    <!-- Live Database Connection Indicator -->
+                    <div class="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-gray-300">
+                        <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="db-status-text">Connecting to Database...</span>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- NEW: Accessories Section -->
-        <section id="accessories" class="py-24 bg-[#0a0a0a] relative border-t border-white/5">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16 fade-up">
-                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Complete Your Setup</h2>
-                    <h3 class="text-4xl md:text-6xl font-bold text-white tracking-tight">Premium <span class="text-gradient-gold">Accessories.</span></h3>
-                </div>
-
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto fade-up">
-                    <div class="glass-card p-6 rounded-3xl text-center hover:-translate-y-3 transition-all group hover:bg-blue-900/20 hover:border-blue-500/50">
-                        <i class="fa-solid fa-headphones text-5xl text-blue-500 group-hover:text-blue-300 transition mb-4 drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]"></i>
-                        <h4 class="text-white font-bold group-hover:text-blue-300">Audio & Pods</h4>
-                    </div>
-                    <div class="glass-card p-6 rounded-3xl text-center hover:-translate-y-3 transition-all group hover:bg-green-900/20 hover:border-green-500/50">
-                        <i class="fa-solid fa-plug text-5xl text-green-500 group-hover:text-green-300 transition mb-4 drop-shadow-[0_0_15px_rgba(34,197,94,0.5)]"></i>
-                        <h4 class="text-white font-bold group-hover:text-green-300">Fast Chargers</h4>
-                    </div>
-                    <div class="glass-card p-6 rounded-3xl text-center hover:-translate-y-3 transition-all group hover:bg-purple-900/20 hover:border-purple-500/50">
-                        <i class="fa-solid fa-mobile text-5xl text-purple-500 group-hover:text-purple-300 transition mb-4 drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]"></i>
-                        <h4 class="text-white font-bold group-hover:text-purple-300">Premium Covers</h4>
-                    </div>
-                    <div class="glass-card p-6 rounded-3xl text-center hover:-translate-y-3 transition-all group hover:bg-rose-900/20 hover:border-rose-500/50">
-                        <i class="fa-solid fa-shield-halved text-5xl text-rose-500 group-hover:text-rose-300 transition mb-4 drop-shadow-[0_0_15px_rgba(244,63,94,0.5)]"></i>
-                        <h4 class="text-white font-bold group-hover:text-rose-300">Screen Guards</h4>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- NEW: Why Choose Us Section -->
-        <section id="why-us" class="py-24 relative bg-black border-t border-white/5 overflow-hidden">
-            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-gold/5 blur-[100px] rounded-full pointer-events-none"></div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center mb-16 fade-up">
-                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">The Appledassa Advantage</h2>
-                    <h3 class="text-4xl md:text-6xl font-bold text-white tracking-tight">Why Choose <span class="text-gradient-gold">Us?</span></h3>
-                </div>
-
-                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto fade-up">
-                    <div class="glass-card p-10 rounded-[2.5rem] text-center group hover:bg-gold/5 transition-all duration-500">
-                        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-gold-dark to-gold text-black flex items-center justify-center text-4xl mb-6 shadow-[0_0_30px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-medal"></i>
-                        </div>
-                        <h4 class="text-2xl font-bold text-white mb-3">Premium Quality</h4>
-                        <p class="text-gray-400 font-light text-lg">We only deal with authentic, high-quality devices and genuine replacement parts. No compromises.</p>
-                    </div>
-                    <div class="glass-card p-10 rounded-[2.5rem] text-center group hover:bg-gold/5 transition-all duration-500 border-gold/30">
-                        <div class="w-24 h-24 mx-auto rounded-full bg-black text-gold border-4 border-gold flex items-center justify-center text-4xl mb-6 shadow-[0_0_30px_rgba(212,175,55,0.2)] group-hover:scale-110 transition-transform group-hover:bg-gold group-hover:text-black">
-                            <i class="fa-solid fa-user-shield"></i>
-                        </div>
-                        <h4 class="text-2xl font-bold text-white mb-3">Trusted Service</h4>
-                        <p class="text-gray-400 font-light text-lg">Honesty and transparency are our core values. We don't hide issues, we solve them with full responsibility.</p>
-                    </div>
-                    <div class="glass-card p-10 rounded-[2.5rem] text-center group hover:bg-gold/5 transition-all duration-500">
-                        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-gold-dark to-gold text-black flex items-center justify-center text-4xl mb-6 shadow-[0_0_30px_rgba(212,175,55,0.4)] group-hover:scale-110 transition-transform">
-                            <i class="fa-solid fa-bolt-lightning"></i>
-                        </div>
-                        <h4 class="text-2xl font-bold text-white mb-3">Fast Turnaround</h4>
-                        <p class="text-gray-400 font-light text-lg">Your time is valuable. Our expert technicians ensure quick and efficient repairs without losing quality.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- NEW: Customer Reviews -->
-        <section id="reviews" class="py-24 bg-[#050505] relative border-t border-white/5">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16 fade-up">
-                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Client Testimonials</h2>
-                    <h3 class="text-4xl md:text-6xl font-bold text-white tracking-tight">What They <span class="text-gradient-gold">Say.</span></h3>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto fade-up">
-                    <div class="glass-card p-10 rounded-[2.5rem] relative hover:border-gold/50 transition-colors">
-                        <i class="fa-solid fa-quote-right absolute top-8 right-8 text-6xl text-white/5"></i>
-                        <div class="flex items-center gap-2 text-gold mb-6 text-lg">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-gray-300 italic mb-8 text-xl leading-relaxed">"Best place to repair an iPhone! Dassa is super genuine and fixed my locked phone when others said it was impossible. Highly recommended!"</p>
-                        <div class="flex items-center gap-4 border-t border-white/10 pt-6">
-                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-black text-xl font-black">K</div>
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Main Booking Form Card -->
+                    <div class="lg:col-span-7 glass-card rounded-[2rem] p-6 sm:p-10 border-gold/20">
+                        <!-- Booking Form View -->
+                        <form id="booking-form" class="space-y-6" novalidate>
+                            <!-- Booking Type Selector -->
                             <div>
-                                <h5 class="text-white font-bold text-lg">Kasun Silva</h5>
-                                <p class="text-gold text-sm tracking-widest uppercase">iPhone 13 Pro Max Repair</p>
+                                <label class="block text-xs font-bold uppercase tracking-widest text-gold mb-3">Select Service Type</label>
+                                <div class="grid grid-cols-2 gap-3" id="booking-type-group">
+                                    <button type="button" data-type="Repair Service" class="booking-type-btn active px-3 py-3 rounded-2xl border border-white/10 bg-white/5 text-xs sm:text-sm font-semibold text-gray-300 transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-screwdriver-wrench"></i> Repair Service
+                                    </button>
+                                    <button type="button" data-type="Device Purchase / Pre-Order" class="booking-type-btn px-3 py-3 rounded-2xl border border-white/10 bg-white/5 text-xs sm:text-sm font-semibold text-gray-300 transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-mobile-screen-button"></i> Device Pre-Order
+                                    </button>
+                                    <button type="button" data-type="Software & Unlocking" class="booking-type-btn px-3 py-3 rounded-2xl border border-white/10 bg-white/5 text-xs sm:text-sm font-semibold text-gray-300 transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-unlock-keyhole"></i> Unlock / Software
+                                    </button>
+                                    <button type="button" data-type="Accessory Order" class="booking-type-btn px-3 py-3 rounded-2xl border border-white/10 bg-white/5 text-xs sm:text-sm font-semibold text-gray-300 transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-headphones"></i> Accessories
+                                    </button>
+                                </div>
+                                <input type="hidden" id="booking-type" value="Repair Service" />
                             </div>
-                        </div>
-                    </div>
-                    <div class="glass-card p-10 rounded-[2.5rem] relative hover:border-gold/50 transition-colors">
-                        <i class="fa-solid fa-quote-right absolute top-8 right-8 text-6xl text-white/5"></i>
-                        <div class="flex items-center gap-2 text-gold mb-6 text-lg">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-gray-300 italic mb-8 text-xl leading-relaxed">"Bought a brand new 15 Pro Max from Appledassa. Excellent service, great price, and the customer support is top-notch. Trustworthy seller."</p>
-                        <div class="flex items-center gap-4 border-t border-white/10 pt-6">
-                            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center text-black text-xl font-black">S</div>
-                            <div>
-                                <h5 class="text-white font-bold text-lg">Shenal Perera</h5>
-                                <p class="text-gold text-sm tracking-widest uppercase">New Device Purchase</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- About Section -->
-        <section id="about" class="py-32 bg-[#030303] relative border-y border-white/5">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid lg:grid-cols-2 gap-16 items-center">
-                    <div class="order-2 lg:order-1 fade-up">
-                        <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">The Story</h2>
-                        <h3 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tight">About <br/><span class="text-gradient-gold">Appledassa.</span></h3>
-                        
-                        <div class="space-y-6 text-gray-300 text-lg font-light leading-relaxed">
-                            <p>
-                                <strong class="font-semibold text-white">I’m not just someone who sells phones</strong> — I’m someone who truly loves this field and values the trust people place in me. What started as a passion for technology from a young age has now become a journey built around Quality, Responsibility, and Trust.
-                            </p>
-                            <p>
-                                If someone hands me a phone for repair, I always try to complete the job as cleanly and professionally as possible. I never claim that I know everything — but every device that comes to me is handled with honesty and the intention of giving the best result.
-                            </p>
-                            <p>
-                                If there’s something beyond my ability, I don’t hide it or mislead customers. I connect them with the right specialists to make sure they are not left helpless.
-                            </p>
-                            <div class="relative p-6 mt-8 rounded-2xl glass-card border-l-4 border-l-gold">
-                                <i class="fa-solid fa-quote-left absolute top-4 right-6 text-4xl text-white/5"></i>
-                                <p class="text-white font-medium italic text-xl">
-                                    "When someone comes to me for a service, I want them to leave satisfied, confident, and happy with the result."
-                                </p>
-                            </div>
-                        </div>
-                        
-                        <div class="mt-12 pt-8 border-t border-white/10 flex items-center justify-between">
-                            <div class="flex items-center gap-6">
-                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-gold to-gold-dark text-black flex items-center justify-center text-2xl font-black shadow-[0_0_30px_rgba(212,175,55,0.4)] ring-4 ring-black">
-                                    AD
+                            <!-- Name & Phone -->
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="booking-name" class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Full Name *</label>
+                                    <input id="booking-name" type="text" required placeholder="e.g. Kasun Silva" class="input-luxury" />
                                 </div>
                                 <div>
-                                    <h4 class="text-3xl font-black text-white">Apple Dassa</h4>
-                                    <p class="text-gold text-sm tracking-[0.2em] font-bold uppercase mt-1">Founder & Technician</p>
+                                    <label for="booking-phone" class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Phone / WhatsApp *</label>
+                                    <input id="booking-phone" type="tel" required placeholder="e.g. 070 123 4567" class="input-luxury" />
                                 </div>
+                            </div>
+
+                            <!-- Email & Device Model -->
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="booking-email" class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Email (Optional)</label>
+                                    <input id="booking-email" type="email" placeholder="you@gmail.com" class="input-luxury" />
+                                </div>
+                                <div>
+                                    <label for="booking-device" class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Device Model *</label>
+                                    <input id="booking-device" type="text" list="device-models-list" required placeholder="Select or type model" class="input-luxury" />
+                                    <datalist id="device-models-list">
+                                        <option value="iPhone X"></option>
+                                        <option value="iPhone XS Max"></option>
+                                        <option value="iPhone XR"></option>
+                                        <option value="iPhone 11"></option>
+                                        <option value="iPhone 11 Pro Max"></option>
+                                        <option value="iPhone 12"></option>
+                                        <option value="iPhone 12 Pro Max"></option>
+                                        <option value="iPhone 13"></option>
+                                        <option value="iPhone 13 Pro"></option>
+                                        <option value="iPhone 13 Pro Max"></option>
+                                        <option value="iPhone 14 Pro"></option>
+                                        <option value="iPhone 14 Pro Max"></option>
+                                        <option value="iPhone 15"></option>
+                                        <option value="iPhone 15 Pro"></option>
+                                        <option value="iPhone 15 Pro Max"></option>
+                                        <option value="iPhone 16"></option>
+                                        <option value="iPhone 16 Pro"></option>
+                                        <option value="iPhone 16 Pro Max"></option>
+                                        <option value="iPhone 17"></option>
+                                        <option value="iPhone 17 Pro"></option>
+                                        <option value="iPhone 17 Pro Max"></option>
+                                        <option value="Samsung / Android Phone"></option>
+                                        <option value="MacBook / iPad / Watch"></option>
+                                    </datalist>
+                                </div>
+                            </div>
+
+                            <!-- Preferred Date & Time Slot -->
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="booking-date" class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Preferred Date *</label>
+                                    <input id="booking-date" type="date" required class="input-luxury" />
+                                </div>
+                                <div>
+                                    <label for="booking-slot" class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Preferred Time Slot</label>
+                                    <select id="booking-slot" class="input-luxury">
+                                        <option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM - 12:00 PM)</option>
+                                        <option value="Afternoon (12:00 PM - 4:00 PM)">Afternoon (12:00 PM - 4:00 PM)</option>
+                                        <option value="Evening (4:00 PM - 8:00 PM)">Evening (4:00 PM - 8:00 PM)</option>
+                                        <option value="Anytime / Call First">Anytime / Call First</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Issue / Notes -->
+                            <div>
+                                <label for="booking-notes" class="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Issue Details / Storage & Color Preference</label>
+                                <textarea id="booking-notes" rows="3" placeholder="Example: Display crack / Network unlock / 256GB Desert Titanium Brand New..." class="input-luxury resize-none"></textarea>
+                            </div>
+
+                            <!-- Inline Error Banner -->
+                            <div id="booking-error" class="hidden rounded-2xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300"></div>
+
+                            <!-- Submit Button -->
+                            <button id="booking-submit-btn" type="submit" class="w-full btn-gold font-extrabold py-4 rounded-2xl text-sm uppercase tracking-[0.18em] flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-calendar-check text-base"></i>
+                                <span id="booking-submit-text">Confirm &amp; Save Booking</span>
+                            </button>
+                            <p class="text-[11px] text-center text-gray-500">
+                                Tip: Click any iPhone model in the <button type="button" onclick="scrollToSection('inventory')" class="text-gold underline">Devices list</button> above to auto-fill it here.
+                            </p>
+                        </form>
+
+                        <!-- Confirmation Card (shown after booking is saved to database) -->
+                        <div id="booking-success" class="hidden text-center py-6 space-y-5">
+                            <div class="w-20 h-20 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-4xl">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl sm:text-3xl font-bold text-white">Booking Saved!</h4>
+                                <p class="text-gray-400 text-sm mt-2">Your reservation is securely stored in our system. We will contact you shortly.</p>
+                            </div>
+                            <div class="rounded-2xl bg-black/50 border border-gold/30 p-5 max-w-sm mx-auto text-left space-y-2 text-sm">
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-gray-400">Reference ID:</span>
+                                    <span id="confirm-ref" class="text-gold font-black tracking-wider">AD-000000</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-gray-400">Service:</span>
+                                    <span id="confirm-type" class="text-white font-semibold text-right">-</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-gray-400">Device:</span>
+                                    <span id="confirm-device" class="text-white font-semibold text-right">-</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-gray-400">Date:</span>
+                                    <span id="confirm-date" class="text-white font-semibold text-right">-</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-gray-400">Status:</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">Pending</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                                <a id="confirm-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i> Send on WhatsApp
+                                </a>
+                                <button type="button" onclick="openAccountOrAuth()" class="px-6 py-3 rounded-full border border-gold/40 bg-gold/10 hover:bg-gold hover:text-black text-gold font-bold text-xs uppercase tracking-wider transition">
+                                    Track Bookings
+                                </button>
+                                <button type="button" onclick="resetBookingForm()" class="px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider transition">
+                                    New Booking
+                                </button>
                             </div>
                         </div>
                     </div>
-                    
-                    <div class="order-1 lg:order-2 fade-up relative">
-                        <div class="aspect-[4/5] rounded-[3rem] bg-black overflow-hidden relative shadow-[0_30px_60px_rgba(0,0,0,0.8)] border border-white/10 group">
-                            <!-- Overlay tint -->
-                            <div class="absolute inset-0 bg-gradient-to-tr from-gold/20 to-transparent group-hover:opacity-0 transition duration-1000 z-10 mix-blend-overlay"></div>
-                            
-                            <img src="https://images.unsplash.com/photo-1588702545922-e2202ac4ba77?q=80&w=1200&auto=format&fit=crop" alt="Premium Tech Setup" class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition duration-1000 scale-110 group-hover:scale-100">
-                            
-                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent z-20"></div>
-                            <div class="absolute bottom-12 left-12 right-12 z-30">
-                                <div class="w-16 h-1.5 bg-gold mb-6 rounded-full shadow-[0_0_15px_rgba(212,175,55,0.8)]"></div>
-                                <h3 class="text-white text-4xl font-bold leading-tight drop-shadow-lg">Building this journey through trust & responsibility.</h3>
+
+                    <!-- Right Info / Account Card -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="glass-card rounded-[2rem] p-8">
+                            <h4 class="text-xl font-bold text-white mb-5 flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center"><i class="fa-solid fa-bolt"></i></span>
+                                How Booking Works
+                            </h4>
+                            <ul class="space-y-4 text-sm text-gray-300">
+                                <li class="flex gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-gold/20 text-gold text-xs font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <span>Fill out your device, service type, and preferred date.</span>
+                                </li>
+                                <li class="flex gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-gold/20 text-gold text-xs font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <span>Your booking saves instantly to our secure cloud database with a unique Reference ID.</span>
+                                </li>
+                                <li class="flex gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-gold/20 text-gold text-xs font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <span>Appledassa confirms your slot &amp; updates your booking status live inside your account.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Account Status Card -->
+                        <div id="booking-account-card" class="glass-card rounded-[2rem] p-8 border-gold/20">
+                            <div id="booking-guest-cta">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-gold flex items-center justify-center">
+                                        <i class="fa-solid fa-user-lock"></i>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-white">Track Your Repairs Live</h4>
+                                </div>
+                                <p class="text-sm text-gray-400 mb-5 leading-relaxed">
+                                    Login or create a free account to view your booking history and see live repair status updates anytime.
+                                </p>
+                                <div class="flex flex-wrap gap-3">
+                                    <button type="button" onclick="openAuthModal('login')" class="flex-1 min-w-[120px] py-3 px-4 rounded-xl bg-gold text-black font-extrabold text-xs uppercase tracking-wider hover:opacity-90 transition">
+                                        Login
+                                    </button>
+                                    <button type="button" onclick="openAuthModal('register')" class="flex-1 min-w-[120px] py-3 px-4 rounded-xl border border-gold/40 bg-gold/10 text-gold font-bold text-xs uppercase tracking-wider hover:bg-gold hover:text-black transition">
+                                        Sign Up
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="booking-user-info" class="hidden space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold to-gold-dark text-black font-black flex items-center justify-center text-lg" id="side-user-avatar">U</div>
+                                    <div class="min-w-0">
+                                        <p class="text-white font-bold truncate" id="side-user-name">Customer</p>
+                                        <p class="text-xs text-gold truncate" id="side-user-email"></p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="openMyBookingsModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-gold/40 bg-gold/10 text-gold hover:bg-gold hover:text-black font-bold text-xs uppercase tracking-wider transition">
+                                        My Bookings
+                                    </button>
+                                    <button id="side-admin-btn" type="button" onclick="openAdminModal()" class="hidden flex-1 py-2.5 px-4 rounded-xl bg-gold text-black font-extrabold text-xs uppercase tracking-wider hover:opacity-90 transition">
+                                        Admin Panel
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -905,127 +988,268 @@
             </div>
         </section>
 
-        <!-- NEW: Apple News Section (Auto Updating) -->
-        <section id="news" class="py-32 relative bg-[#050505] border-b border-white/5">
-            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-900/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <!-- Latest Apple News Section -->
+        <section id="news" class="py-24 bg-[#050505] relative border-b border-white/5 overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center mb-16 fade-up">
-                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Daily Updates</h2>
-                    <h3 class="text-4xl md:text-6xl font-bold text-white tracking-tight">Latest <span class="text-gradient-gold">Apple News.</span></h3>
-                    <p class="mt-4 text-gray-400 font-light">Stay updated with the newest releases and updates from the Apple ecosystem.</p>
+                <div class="text-center mb-14 fade-up">
+                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Tech Updates</h2>
+                    <h3 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">Latest <span class="text-gradient-gold">Apple News.</span></h3>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-6"></div>
                 </div>
-
-                <div id="news-container" class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                    <!-- Loading Skeleton Arrays -->
-                    <div class="glass-card h-[400px] rounded-[2rem] p-8 flex flex-col animate-pulse">
-                        <div class="w-full h-48 bg-white/5 rounded-xl mb-6"></div>
-                        <div class="w-1/3 h-4 bg-white/5 rounded mb-4"></div>
-                        <div class="w-full h-6 bg-white/5 rounded mb-3"></div>
-                        <div class="w-2/3 h-6 bg-white/5 rounded"></div>
-                    </div>
-                    <div class="glass-card h-[400px] rounded-[2rem] p-8 flex flex-col animate-pulse hidden md:flex">
-                        <div class="w-full h-48 bg-white/5 rounded-xl mb-6"></div>
-                        <div class="w-1/3 h-4 bg-white/5 rounded mb-4"></div>
-                        <div class="w-full h-6 bg-white/5 rounded mb-3"></div>
-                        <div class="w-2/3 h-6 bg-white/5 rounded"></div>
-                    </div>
-                    <div class="glass-card h-[400px] rounded-[2rem] p-8 flex flex-col animate-pulse hidden md:flex">
-                        <div class="w-full h-48 bg-white/5 rounded-xl mb-6"></div>
-                        <div class="w-1/3 h-4 bg-white/5 rounded mb-4"></div>
-                        <div class="w-full h-6 bg-white/5 rounded mb-3"></div>
-                        <div class="w-2/3 h-6 bg-white/5 rounded"></div>
-                    </div>
+                <div id="news-container" class="grid md:grid-cols-3 gap-8">
+                    <div class="col-span-full text-center py-10 text-gray-500 text-sm">Loading latest Apple news...</div>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="py-32 relative">
-            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gold/10 via-black to-black z-0"></div>
-            
-            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-up">
-                <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Connect With Us</h2>
-                <h3 class="text-5xl md:text-7xl font-bold text-white tracking-tight mb-6">Get in <span class="text-gradient-gold">Touch.</span></h3>
-                <p class="text-xl text-gray-400 mb-16 font-light">We are here to help you with all your premium device needs.</p>
-                
-                <div class="grid sm:grid-cols-2 gap-8 max-w-3xl mx-auto mb-16">
-                    <a href="tel:0706508449" class="glass-card p-10 rounded-[2rem] flex flex-col items-center group overflow-hidden relative">
-                        <div class="absolute top-0 right-0 w-32 h-32 bg-gold blur-[50px] opacity-0 group-hover:opacity-20 transition-opacity"></div>
-                        <div class="w-20 h-20 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-3xl text-white mb-6 group-hover:bg-gold group-hover:text-black group-hover:scale-110 group-hover:border-gold transition-all duration-500 shadow-xl">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-                        <h4 class="font-bold text-2xl text-white mb-2">Call Us</h4>
-                        <p class="text-gold text-xl tracking-widest font-medium">070 650 8449</p>
-                    </a>
-                    
-                    <a href="mailto:appledassa@gmail.com" class="glass-card p-10 rounded-[2rem] flex flex-col items-center group overflow-hidden relative">
-                        <div class="absolute top-0 left-0 w-32 h-32 bg-gold blur-[50px] opacity-0 group-hover:opacity-20 transition-opacity"></div>
-                        <div class="w-20 h-20 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-3xl text-white mb-6 group-hover:bg-gold group-hover:text-black group-hover:scale-110 group-hover:border-gold transition-all duration-500 shadow-xl">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <h4 class="font-bold text-2xl text-white mb-2">Email</h4>
-                        <p class="text-gray-300 hover:text-gold transition text-lg">appledassa@gmail.com</p>
-                    </a>
+        <section id="contact" class="py-24 relative bg-[#030303] overflow-hidden">
+            <div class="absolute bottom-[-20%] right-[-10%] w-[450px] h-[450px] bg-gold/10 blur-[140px] rounded-full pointer-events-none"></div>
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-14 fade-up">
+                    <h2 class="text-gold text-xs font-extrabold tracking-[0.3em] uppercase mb-4">Get In Touch</h2>
+                    <h3 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">Contact <span class="text-gradient-gold">Appledassa.</span></h3>
+                    <p class="mt-4 text-gray-400 font-light max-w-xl mx-auto text-base sm:text-lg">
+                        Questions about device availability, pre-orders, unlocking, or repair pricing? Reach us directly anytime.
+                    </p>
                 </div>
 
-                <div class="flex flex-wrap justify-center gap-8">
-                    <a href="https://wa.me/94706508449" target="_blank" class="w-20 h-20 bg-white/5 border border-white/10 text-white rounded-full flex items-center justify-center text-3xl hover:bg-[#25D366] hover:border-[#25D366] hover:-translate-y-3 transition-all duration-300 shadow-[0_10px_20px_rgba(0,0,0,0.5)] group relative">
-                        <div class="absolute inset-0 rounded-full bg-[#25D366] blur-xl opacity-0 group-hover:opacity-40 transition-opacity"></div>
-                        <i class="fa-brands fa-whatsapp relative z-10 group-hover:scale-110 transition"></i>
+                <div class="grid sm:grid-cols-2 gap-6 fade-up">
+                    <a href="tel:+94706508449" class="glass-card rounded-[2rem] p-8 flex items-center gap-5 border-white/10 hover:border-gold/50 group">
+                        <div class="w-14 h-14 rounded-2xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold uppercase tracking-widest text-gold mb-1">Call Us</p>
+                            <p class="text-xl font-bold text-white tracking-wide">070 650 8449</p>
+                        </div>
                     </a>
-                    <a href="https://www.tiktok.com/@appledassa?_r=1&_t=ZS-96SNXcCVErn" target="_blank" class="w-20 h-20 bg-white/5 border border-white/10 text-white rounded-full flex items-center justify-center text-3xl hover:bg-[#00f2fe] hover:text-black hover:border-[#00f2fe] hover:-translate-y-3 transition-all duration-300 shadow-[0_10px_20px_rgba(0,0,0,0.5)] group relative">
-                        <div class="absolute inset-0 rounded-full bg-[#00f2fe] blur-xl opacity-0 group-hover:opacity-40 transition-opacity"></div>
-                        <i class="fa-brands fa-tiktok relative z-10 group-hover:scale-110 transition"></i>
-                    </a>
-                    <a href="https://www.facebook.com/share/1CMuqgVfvr/?mibextid=wwXIfr" target="_blank" class="w-20 h-20 bg-white/5 border border-white/10 text-white rounded-full flex items-center justify-center text-3xl hover:bg-[#1877F2] hover:border-[#1877F2] hover:-translate-y-3 transition-all duration-300 shadow-[0_10px_20px_rgba(0,0,0,0.5)] group relative">
-                        <div class="absolute inset-0 rounded-full bg-[#1877F2] blur-xl opacity-0 group-hover:opacity-40 transition-opacity"></div>
-                        <i class="fa-brands fa-facebook-f relative z-10 group-hover:scale-110 transition"></i>
+
+                    <a href="https://wa.me/94706508449" target="_blank" rel="noopener noreferrer" class="glass-card rounded-[2rem] p-8 flex items-center gap-5 border-white/10 hover:border-emerald-500/50 group">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-1">WhatsApp Chat</p>
+                            <p class="text-xl font-bold text-white tracking-wide">+94 70 650 8449</p>
+                        </div>
                     </a>
                 </div>
             </div>
         </section>
-
     </main>
 
     <!-- Footer -->
-    <footer class="bg-black text-gray-500 py-16 border-t border-white/5 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
-                <div class="flex items-center gap-4 text-white font-black text-2xl tracking-[0.2em] group cursor-pointer" onclick="scrollToSection('home')">
-                    <div class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-white via-gold to-white group-hover:scale-105 transition-transform">APPLEDASSA</div>
+    <footer class="relative z-10 border-t border-white/10 bg-[#050505] py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <p class="font-bold uppercase tracking-[0.2em] text-gold">Appledassa</p>
+            <p>&copy; 2026 Appledassa. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===================== AUTH MODAL (LOGIN / REGISTER / RESET) ===================== -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="modal-panel relative w-full max-w-md rounded-[2rem] p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('auth-modal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-xl mb-3">
+                    <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <div class="text-sm font-light tracking-wide text-center md:text-right">
-                    © 2026 Appledassa. Quality, Responsibility & Trust.
-                </div>
+                <h3 class="text-2xl font-bold text-white" id="auth-modal-title">Welcome Back</h3>
+                <p class="text-xs text-gray-400 mt-1" id="auth-modal-subtitle">Login to manage your Appledassa bookings</p>
             </div>
 
-            <div class="border-t border-white/10 pt-10 mt-4 flex flex-col items-center justify-center fade-up relative z-20">
-                <p class="text-[10px] uppercase tracking-[0.3em] text-gray-600 mb-2">Developed & Engineered By</p>
-                <a href="https://kalharadevelopment.vercel.app" target="_blank" class="text-xl md:text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 hover:scale-105 transition-transform duration-300 mb-6 drop-shadow-[0_0_15px_rgba(56,189,248,0.4)]">
-                    Kalhara Development
+            <!-- Tabs -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white/5 border border-white/10 mb-6">
+                <button id="tab-login" type="button" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition bg-gold text-black">Login</button>
+                <button id="tab-register" type="button" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition text-gray-400 hover:text-white">Sign Up</button>
+            </div>
+
+            <!-- Auth Message Banner -->
+            <div id="auth-feedback" class="hidden mb-4 rounded-xl px-4 py-3 text-xs font-medium"></div>
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Email Address</label>
+                    <input id="login-email" type="email" required placeholder="you@gmail.com" class="input-luxury" />
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Password</label>
+                    <div class="relative">
+                        <input id="login-password" type="password" required placeholder="Enter password" class="input-luxury pr-11" />
+                        <button type="button" onclick="togglePassword('login-password', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gold" aria-label="Show password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" onclick="switchAuthTab('reset')" class="text-xs text-gold hover:underline">Forgot password?</button>
+                </div>
+                <button id="login-submit-btn" type="submit" class="w-full btn-gold py-3.5 rounded-xl text-xs font-extrabold uppercase tracking-widest">
+                    Login
+                </button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="register-form" class="hidden space-y-4">
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Full Name</label>
+                    <input id="reg-name" type="text" required placeholder="Your full name" class="input-luxury" />
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Phone / WhatsApp</label>
+                    <input id="reg-phone" type="tel" required placeholder="070 123 4567" class="input-luxury" />
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Email Address</label>
+                    <input id="reg-email" type="email" required placeholder="you@gmail.com" class="input-luxury" />
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Password (6+ chars)</label>
+                    <div class="relative">
+                        <input id="reg-password" type="password" minlength="6" required placeholder="Create password" class="input-luxury pr-11" />
+                        <button type="button" onclick="togglePassword('reg-password', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gold" aria-label="Show password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button id="reg-submit-btn" type="submit" class="w-full btn-gold py-3.5 rounded-xl text-xs font-extrabold uppercase tracking-widest">
+                    Create Account
+                </button>
+            </form>
+
+            <!-- RESET PASSWORD FORM -->
+            <form id="reset-form" class="hidden space-y-4">
+                <div class="rounded-2xl border border-gold/25 bg-gold/5 p-4 text-xs text-gray-300 leading-relaxed space-y-2">
+                    <p class="text-gold font-bold uppercase tracking-wider text-[11px]"><i class="fa-solid fa-circle-info mr-1"></i> Need a Password Reset?</p>
+                    <p>Password reset requests are verified manually by our team for security. Message Appledassa on WhatsApp with your registered email address.</p>
+                </div>
+                <a href="https://wa.me/94706508449?text=Hello%20Appledassa%2C%20I%20need%20help%20resetting%20my%20website%20account%20password." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-extrabold uppercase tracking-widest flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Request Reset via WhatsApp
                 </a>
-                
-                <div class="flex flex-wrap justify-center gap-5">
-                    <!-- Phone Button -->
-                    <a href="tel:0703427275" title="Call Kalhara Development" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-lg text-gray-400 hover:text-green-400 hover:bg-green-400/10 hover:border-green-400 hover:-translate-y-1 transition-all duration-300 shadow-lg group">
-                        <i class="fa-solid fa-phone group-hover:scale-110 transition"></i>
-                    </a>
-                    <!-- Email Button -->
-                    <a href="mailto:tirankalharac@gmail.com" title="Email Kalhara Development" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-lg text-gray-400 hover:text-red-400 hover:bg-red-400/10 hover:border-red-400 hover:-translate-y-1 transition-all duration-300 shadow-lg group">
-                        <i class="fa-solid fa-envelope group-hover:scale-110 transition"></i>
-                    </a>
-                    <!-- Facebook Button -->
-                    <a href="https://www.facebook.com/?ref=homescreenpwa" target="_blank" title="Facebook Page" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-lg text-gray-400 hover:text-blue-500 hover:bg-blue-500/10 hover:border-blue-500 hover:-translate-y-1 transition-all duration-300 shadow-lg group">
-                        <i class="fa-brands fa-facebook-f group-hover:scale-110 transition"></i>
-                    </a>
-                    <!-- Website Button -->
-                    <a href="https://kalharadevelopment.vercel.app" target="_blank" title="Visit Website" class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-lg text-gray-400 hover:text-cyan-400 hover:bg-cyan-400/10 hover:border-cyan-400 hover:-translate-y-1 transition-all duration-300 shadow-lg group">
-                        <i class="fa-solid fa-globe group-hover:scale-110 transition"></i>
-                    </a>
+                <button type="button" onclick="switchAuthTab('login')" class="w-full py-2 text-xs text-gray-400 hover:text-gold">Back to Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================== MY BOOKINGS / ACCOUNT MODAL ===================== -->
+    <div id="my-bookings-modal" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="modal-panel relative w-full max-w-2xl rounded-[2rem] flex flex-col max-h-[88vh] overflow-hidden">
+            <div class="p-6 border-b border-white/10 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="acct-avatar" class="w-11 h-11 rounded-full bg-gradient-to-br from-gold to-gold-dark text-black font-black flex items-center justify-center text-lg shrink-0">U</div>
+                    <div class="min-w-0">
+                        <h3 id="acct-name" class="text-lg font-bold text-white truncate">My Account</h3>
+                        <p id="acct-email" class="text-xs text-gold truncate"></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="acct-admin-switch" type="button" onclick="closeModal('my-bookings-modal'); openAdminModal();" class="hidden px-3 py-2 rounded-xl bg-gold text-black text-[11px] font-extrabold uppercase tracking-wider">
+                        Admin
+                    </button>
+                    <button type="button" onclick="handleLogout()" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-[11px] font-bold uppercase tracking-wider transition">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+                    </button>
+                    <button type="button" onclick="closeModal('my-bookings-modal')" aria-label="Close" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-gold">My Saved Bookings</h4>
+                    <button type="button" onclick="closeModal('my-bookings-modal'); scrollToSection('booking');" class="text-xs text-white hover:text-gold font-semibold">
+                        + New Booking
+                    </button>
+                </div>
+                <div id="my-bookings-list" class="space-y-3">
+                    <p class="text-sm text-gray-400 text-center py-8">Loading your bookings...</p>
                 </div>
             </div>
         </div>
-    </footer>
+    </div>
+
+    <!-- ===================== ADMIN BOOKINGS DASHBOARD MODAL ===================== -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-[210] flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
+        <div class="modal-panel relative w-full max-w-5xl rounded-[2rem] flex flex-col max-h-[90vh] overflow-hidden">
+            <!-- Header -->
+            <div class="p-5 sm:p-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gold text-black flex items-center justify-center text-lg shadow-lg">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Admin Bookings Dashboard</h3>
+                        <p class="text-xs text-gray-400">Live database sync &bull; Manage all customer reservations</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeModal('admin-modal'); openMyBookingsModal();" class="px-3 py-2 rounded-xl border border-white/15 bg-white/5 text-gray-200 hover:text-gold text-[11px] font-bold uppercase tracking-wider">
+                        My Account
+                    </button>
+                    <button type="button" onclick="handleLogout()" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 text-[11px] font-bold uppercase tracking-wider">
+                        Logout
+                    </button>
+                    <button type="button" onclick="closeModal('admin-modal')" aria-label="Close" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPIs & Filters -->
+            <div class="p-5 sm:px-6 border-b border-white/5 bg-white/[0.02] space-y-4">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="rounded-2xl bg-black/50 border border-white/10 p-3.5 text-center">
+                        <p id="kpi-total" class="text-2xl font-black text-white">0</p>
+                        <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold mt-0.5">Total</p>
+                    </div>
+                    <div class="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-3.5 text-center">
+                        <p id="kpi-pending" class="text-2xl font-black text-amber-300">0</p>
+                        <p class="text-[10px] uppercase tracking-widest text-amber-300/80 font-bold mt-0.5">Pending</p>
+                    </div>
+                    <div class="rounded-2xl bg-blue-500/10 border border-blue-500/25 p-3.5 text-center">
+                        <p id="kpi-progress" class="text-2xl font-black text-blue-300">0</p>
+                        <p class="text-[10px] uppercase tracking-widest text-blue-300/80 font-bold mt-0.5">Active</p>
+                    </div>
+                    <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-3.5 text-center">
+                        <p id="kpi-completed" class="text-2xl font-black text-emerald-300">0</p>
+                        <p class="text-[10px] uppercase tracking-widest text-emerald-300/80 font-bold mt-0.5">Completed</p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                        <input id="admin-search" type="text" placeholder="Search name, phone, device or ref code..." class="input-luxury pl-10 py-2.5 text-sm" />
+                    </div>
+                    <select id="admin-status-filter" class="input-luxury sm:w-52 py-2.5 text-sm">
+                        <option value="All">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Bookings List -->
+            <div id="admin-bookings-list" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-4">
+                <p class="text-sm text-gray-400 text-center py-10">Loading bookings...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No browser alert/confirm used) -->
+    <div id="app-toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[250] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-[92vw]">
+        <div id="app-toast-box" class="px-5 py-3 rounded-2xl bg-[#111] border border-gold/40 text-white text-sm font-semibold shadow-2xl flex items-center gap-2.5">
+            <i id="app-toast-icon" class="fa-solid fa-circle-info text-gold"></i>
+            <span id="app-toast-msg">Ready</span>
+        </div>
+    </div>
 
     <!-- Floating WhatsApp Action Button -->
     <a href="https://wa.me/94706508449" target="_blank" class="floating-widget w-16 h-16 bg-gradient-to-tr from-[#128C7E] to-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-[0_10px_25px_rgba(37,211,102,0.5)] hover:scale-110 transition-transform duration-300 border-2 border-white/20 z-[100]">
@@ -1333,6 +1557,751 @@
             document.body.addEventListener('click', enableGyro, { once: true });
             document.body.addEventListener('touchstart', enableGyro, { once: true });
         }
+    </script>
+
+    <!-- ===================== VERCEL POSTGRES API (AUTH & BOOKINGS) ===================== -->
+    <script>
+        // Uses Vercel Serverless Functions (/api/auth and /api/bookings)
+        // backed by Vercel Neon Serverless Postgres (see vercel_database_setup_guide.md).
+
+        let dbReady = false;
+        let authConfigured = false;
+        let currentUser = null;
+        let adminBookingsCache = [];
+        let pendingDeleteId = null;
+        let deleteResetTimer = null;
+        let toastTimer = null;
+        let adminPollTimer = null;
+
+        // -------------------------------------------------------------------
+        // 1. HELPERS
+        // -------------------------------------------------------------------
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function isAdminUser(user) {
+            return Boolean(user && user.role === "admin");
+        }
+
+        function setDbStatus(state, label) {
+            const dot = document.getElementById("db-status-dot");
+            const text = document.getElementById("db-status-text");
+            if (!dot || !text) return;
+            text.textContent = label;
+            dot.className = "w-2 h-2 rounded-full";
+            if (state === "online") {
+                dot.classList.add("bg-emerald-400");
+            } else if (state === "error") {
+                dot.classList.add("bg-red-400");
+            } else {
+                dot.classList.add("bg-amber-400", "animate-pulse");
+            }
+        }
+
+        function showToast(message, type = "info") {
+            const toast = document.getElementById("app-toast");
+            const box = document.getElementById("app-toast-box");
+            const icon = document.getElementById("app-toast-icon");
+            const msg = document.getElementById("app-toast-msg");
+            if (!toast || !msg) return;
+
+            msg.textContent = message;
+            box.className = "px-5 py-3 rounded-2xl bg-[#111] border text-white text-sm font-semibold shadow-2xl flex items-center gap-2.5";
+            if (type === "success") {
+                box.classList.add("border-emerald-500/50");
+                icon.className = "fa-solid fa-circle-check text-emerald-400";
+            } else if (type === "error") {
+                box.classList.add("border-red-500/50");
+                icon.className = "fa-solid fa-circle-exclamation text-red-400";
+            } else {
+                box.classList.add("border-gold/50");
+                icon.className = "fa-solid fa-circle-info text-gold";
+            }
+
+            toast.classList.remove("opacity-0", "translate-y-4");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-4");
+            }, 3200);
+        }
+
+        function showAuthFeedback(message, isError = true) {
+            const box = document.getElementById("auth-feedback");
+            if (!box) return;
+            box.textContent = message;
+            box.className = `mb-4 rounded-xl px-4 py-3 text-xs font-medium border ${
+                isError
+                    ? "border-red-500/40 bg-red-500/10 text-red-300"
+                    : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+            }`;
+            box.classList.remove("hidden");
+        }
+
+        function clearAuthFeedback() {
+            const box = document.getElementById("auth-feedback");
+            if (box) box.classList.add("hidden");
+        }
+
+        function getStatusBadgeClass(status) {
+            const map = {
+                "Pending": "bg-amber-500/15 text-amber-300 border-amber-500/30",
+                "Confirmed": "bg-sky-500/15 text-sky-300 border-sky-500/30",
+                "In Progress": "bg-purple-500/15 text-purple-300 border-purple-500/30",
+                "Completed": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+                "Cancelled": "bg-red-500/15 text-red-300 border-red-500/30"
+            };
+            return map[status] || map["Pending"];
+        }
+
+        function cleanWhatsAppPhone(phone) {
+            const digits = String(phone || "").replace(/\D/g, "");
+            if (digits.startsWith("0") && digits.length === 10) return "94" + digits.slice(1);
+            if (digits.startsWith("94")) return digits;
+            return digits;
+        }
+
+        function formatCreatedDate(booking) {
+            try {
+                if (booking.createdAtMs) {
+                    return new Date(booking.createdAtMs).toLocaleString("en-US", {
+                        month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit"
+                    });
+                }
+            } catch {
+                return "";
+            }
+            return "Just now";
+        }
+
+        async function apiRequest(url, options = {}) {
+            const res = await fetch(url, {
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json",
+                    ...(options.headers || {})
+                },
+                ...options
+            });
+
+            const contentType = res.headers.get("content-type") || "";
+            const data = contentType.includes("application/json")
+                ? await res.json().catch(() => ({}))
+                : {};
+
+            if (!res.ok) {
+                const err = new Error(data.error || `Request failed (${res.status})`);
+                err.status = res.status;
+                throw err;
+            }
+            return data;
+        }
+
+        // -------------------------------------------------------------------
+        // 2. MODAL & UI CONTROLS (Global for inline onclick handlers)
+        // -------------------------------------------------------------------
+        window.openModal = function (id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove("hidden");
+        };
+
+        window.closeModal = function (id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add("hidden");
+            if (id === "admin-modal" && adminPollTimer) {
+                clearInterval(adminPollTimer);
+                adminPollTimer = null;
+            }
+        };
+
+        window.togglePassword = function (inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isHidden = input.type === "password";
+            input.type = isHidden ? "text" : "password";
+            btn.innerHTML = isHidden ? `<i class="fa-solid fa-eye-slash"></i>` : `<i class="fa-solid fa-eye"></i>`;
+        };
+
+        window.switchAuthTab = function (tab) {
+            clearAuthFeedback();
+            const loginForm = document.getElementById("login-form");
+            const regForm = document.getElementById("register-form");
+            const resetForm = document.getElementById("reset-form");
+            const tabLogin = document.getElementById("tab-login");
+            const tabReg = document.getElementById("tab-register");
+            const title = document.getElementById("auth-modal-title");
+            const sub = document.getElementById("auth-modal-subtitle");
+
+            loginForm.classList.toggle("hidden", tab !== "login");
+            regForm.classList.toggle("hidden", tab !== "register");
+            resetForm.classList.toggle("hidden", tab !== "reset");
+
+            if (tab === "register") {
+                tabReg.className = "py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition bg-gold text-black";
+                tabLogin.className = "py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition text-gray-400 hover:text-white";
+                title.textContent = "Create Account";
+                sub.textContent = "Track your Appledassa bookings & repair status";
+            } else if (tab === "reset") {
+                tabLogin.className = "py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition text-gray-400 hover:text-white";
+                tabReg.className = "py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition text-gray-400 hover:text-white";
+                title.textContent = "Reset Password";
+                sub.textContent = "Contact Appledassa support to recover your account";
+            } else {
+                tabLogin.className = "py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition bg-gold text-black";
+                tabReg.className = "py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider transition text-gray-400 hover:text-white";
+                title.textContent = "Welcome Back";
+                sub.textContent = "Login to manage your Appledassa bookings";
+            }
+        };
+
+        window.openAuthModal = function (tab = "login") {
+            window.switchAuthTab(tab);
+            if (!dbReady) {
+                showAuthFeedback("Vercel Database connect wela na. vercel_database_setup_guide.md balala Neon Postgres saha /api folder eka Vercel ekata deploy karanna.");
+            } else if (!authConfigured) {
+                showAuthFeedback("Vercel Environment Variables wala SESSION_SECRET (characters 16+) add karala redeploy karanna.");
+            }
+            window.openModal("auth-modal");
+        };
+
+        window.openAccountOrAuth = function () {
+            if (!currentUser) {
+                window.openAuthModal("login");
+                return;
+            }
+            if (isAdminUser(currentUser)) {
+                window.openAdminModal();
+            } else {
+                window.openMyBookingsModal();
+            }
+        };
+
+        window.openMyBookingsModal = function () {
+            if (!currentUser) {
+                window.openAuthModal("login");
+                return;
+            }
+            window.openModal("my-bookings-modal");
+            loadMyBookings();
+        };
+
+        window.openAdminModal = function () {
+            if (!isAdminUser(currentUser)) {
+                showToast("Admin access required.", "error");
+                return;
+            }
+            window.openModal("admin-modal");
+            loadAdminBookings();
+            if (adminPollTimer) clearInterval(adminPollTimer);
+            // Auto-refresh admin bookings every 15 seconds while the dashboard is open
+            adminPollTimer = setInterval(loadAdminBookings, 15000);
+        };
+
+        window.selectBookingType = function (typeName) {
+            const hidden = document.getElementById("booking-type");
+            if (hidden) hidden.value = typeName;
+            document.querySelectorAll(".booking-type-btn").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.type === typeName);
+            });
+        };
+
+        window.startBookingFor = function (typeName, deviceName) {
+            window.resetBookingForm();
+            if (typeName) window.selectBookingType(typeName);
+            if (deviceName) {
+                const deviceInput = document.getElementById("booking-device");
+                if (deviceInput) deviceInput.value = deviceName;
+                showToast(`${deviceName} selected for booking!`);
+            }
+            if (typeof window.scrollToSection === "function") {
+                window.scrollToSection("booking");
+            }
+        };
+
+        window.resetBookingForm = function () {
+            const form = document.getElementById("booking-form");
+            const success = document.getElementById("booking-success");
+            const errBox = document.getElementById("booking-error");
+            if (form) form.classList.remove("hidden");
+            if (success) success.classList.add("hidden");
+            if (errBox) errBox.classList.add("hidden");
+            prefillUserInBookingForm();
+        };
+
+        function prefillUserInBookingForm() {
+            if (!currentUser) return;
+            const nameEl = document.getElementById("booking-name");
+            const emailEl = document.getElementById("booking-email");
+            const phoneEl = document.getElementById("booking-phone");
+            if (nameEl && !nameEl.value) nameEl.value = currentUser.fullName || "";
+            if (emailEl && !emailEl.value) emailEl.value = currentUser.email || "";
+            if (phoneEl && !phoneEl.value && currentUser.phone) phoneEl.value = currentUser.phone;
+        }
+
+        function updateAuthUI(user) {
+            const isLoggedIn = Boolean(user);
+            const adminFlag = isAdminUser(user);
+            const displayName = user?.fullName || (user?.email ? user.email.split("@")[0] : "Account");
+            const shortName = adminFlag ? "Admin" : (displayName.length > 10 ? displayName.slice(0, 10) + "…" : displayName);
+
+            document.getElementById("nav-auth-label").textContent = isLoggedIn ? shortName : "Login";
+            document.getElementById("mobile-auth-label").textContent = isLoggedIn ? shortName : "Login";
+            document.getElementById("mobile-drawer-auth-label").textContent = isLoggedIn
+                ? (adminFlag ? "Admin Bookings Panel" : "My Bookings & Account")
+                : "Login / My Bookings";
+
+            document.getElementById("booking-guest-cta").classList.toggle("hidden", isLoggedIn);
+            document.getElementById("booking-user-info").classList.toggle("hidden", !isLoggedIn);
+            document.getElementById("side-admin-btn").classList.toggle("hidden", !adminFlag);
+
+            if (isLoggedIn) {
+                const initial = (displayName.charAt(0) || "U").toUpperCase();
+                document.getElementById("side-user-avatar").textContent = initial;
+                document.getElementById("side-user-name").textContent = adminFlag ? `${displayName} (Admin)` : displayName;
+                document.getElementById("side-user-email").textContent = user.email || "";
+
+                document.getElementById("acct-avatar").textContent = initial;
+                document.getElementById("acct-name").textContent = displayName;
+                document.getElementById("acct-email").textContent = user.email || "";
+                document.getElementById("acct-admin-switch").classList.toggle("hidden", !adminFlag);
+                prefillUserInBookingForm();
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // 3. CONNECT TO VERCEL BACKEND (/api/auth)
+        // -------------------------------------------------------------------
+        async function initBackend() {
+            try {
+                const data = await apiRequest("/api/auth", { method: "GET" });
+                dbReady = Boolean(data.dbReady);
+                authConfigured = Boolean(data.authConfigured);
+                currentUser = data.user || null;
+                updateAuthUI(currentUser);
+
+                if (dbReady) {
+                    setDbStatus("online", "Vercel Database Live • Ready for Bookings");
+                } else {
+                    setDbStatus("error", "Database Setup Pending");
+                }
+            } catch (err) {
+                console.warn("Vercel API unavailable:", err.message);
+                dbReady = false;
+                authConfigured = false;
+                currentUser = null;
+                updateAuthUI(null);
+                setDbStatus(
+                    "error",
+                    err.status === 404
+                        ? "Deploy to Vercel to Connect Database"
+                        : "Database Connection Issue"
+                );
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // 4. AUTH ACTIONS (Login, Register, Logout via /api/auth)
+        // -------------------------------------------------------------------
+        document.getElementById("login-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            clearAuthFeedback();
+            const email = document.getElementById("login-email").value.trim();
+            const password = document.getElementById("login-password").value;
+            const btn = document.getElementById("login-submit-btn");
+            btn.disabled = true;
+            btn.textContent = "Logging in...";
+
+            try {
+                const data = await apiRequest("/api/auth", {
+                    method: "POST",
+                    body: JSON.stringify({ action: "login", email, password })
+                });
+                currentUser = data.user;
+                updateAuthUI(currentUser);
+                window.closeModal("auth-modal");
+                e.target.reset();
+                showToast("Login successful!", "success");
+                if (isAdminUser(currentUser)) {
+                    window.openAdminModal();
+                } else {
+                    window.openMyBookingsModal();
+                }
+            } catch (err) {
+                showAuthFeedback(err.message || "Login failed. Please try again.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Login";
+            }
+        });
+
+        document.getElementById("register-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            clearAuthFeedback();
+            const fullName = document.getElementById("reg-name").value.trim();
+            const phone = document.getElementById("reg-phone").value.trim();
+            const email = document.getElementById("reg-email").value.trim();
+            const password = document.getElementById("reg-password").value;
+            const btn = document.getElementById("reg-submit-btn");
+            btn.disabled = true;
+            btn.textContent = "Creating account...";
+
+            try {
+                const data = await apiRequest("/api/auth", {
+                    method: "POST",
+                    body: JSON.stringify({ action: "register", fullName, phone, email, password })
+                });
+                currentUser = data.user;
+                updateAuthUI(currentUser);
+                window.closeModal("auth-modal");
+                e.target.reset();
+                showToast("Account created! Welcome to Appledassa.", "success");
+                window.openMyBookingsModal();
+            } catch (err) {
+                showAuthFeedback(err.message || "Could not create account.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Create Account";
+            }
+        });
+
+        window.handleLogout = async function () {
+            try {
+                await apiRequest("/api/auth", {
+                    method: "POST",
+                    body: JSON.stringify({ action: "logout" })
+                });
+            } catch (err) {
+                console.warn("Logout warning:", err);
+            }
+            currentUser = null;
+            adminBookingsCache = [];
+            if (adminPollTimer) {
+                clearInterval(adminPollTimer);
+                adminPollTimer = null;
+            }
+            updateAuthUI(null);
+            window.closeModal("my-bookings-modal");
+            window.closeModal("admin-modal");
+            showToast("Logged out successfully.");
+        };
+
+        // -------------------------------------------------------------------
+        // 5. SAVE BOOKING TO VERCEL POSTGRES (POST /api/bookings)
+        // -------------------------------------------------------------------
+        document.getElementById("booking-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errBox = document.getElementById("booking-error");
+            errBox.classList.add("hidden");
+
+            const customerName = document.getElementById("booking-name").value.trim();
+            const phone = document.getElementById("booking-phone").value.trim();
+            const email = document.getElementById("booking-email").value.trim();
+            const bookingType = document.getElementById("booking-type").value;
+            const deviceModel = document.getElementById("booking-device").value.trim();
+            const preferredDate = document.getElementById("booking-date").value;
+            const timeSlot = document.getElementById("booking-slot").value;
+            const notes = document.getElementById("booking-notes").value.trim();
+
+            if (!customerName || !phone || !deviceModel || !preferredDate) {
+                errBox.textContent = "Please fill in Name, Phone, Device Model, and Preferred Date.";
+                errBox.classList.remove("hidden");
+                return;
+            }
+
+            const submitBtn = document.getElementById("booking-submit-btn");
+            const submitText = document.getElementById("booking-submit-text");
+            submitBtn.disabled = true;
+            submitText.textContent = "Saving to Vercel Database...";
+
+            try {
+                const { booking } = await apiRequest("/api/bookings", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        customerName,
+                        phone,
+                        email,
+                        bookingType,
+                        deviceModel,
+                        preferredDate,
+                        timeSlot,
+                        notes
+                    })
+                });
+
+                document.getElementById("confirm-ref").textContent = booking.refCode;
+                document.getElementById("confirm-type").textContent = booking.bookingType;
+                document.getElementById("confirm-device").textContent = booking.deviceModel;
+                document.getElementById("confirm-date").textContent = `${booking.preferredDate} • ${booking.timeSlot}`;
+
+                const waMessage = [
+                    `Hello Appledassa! I just placed a booking on your website.`,
+                    `Ref ID: ${booking.refCode}`,
+                    `Name: ${booking.customerName}`,
+                    `Phone: ${booking.phone}`,
+                    `Service: ${booking.bookingType}`,
+                    `Device: ${booking.deviceModel}`,
+                    `Date: ${booking.preferredDate} (${booking.timeSlot})`,
+                    booking.notes ? `Notes: ${booking.notes}` : ""
+                ].filter(Boolean).join("\n");
+                document.getElementById("confirm-wa-link").href = `https://wa.me/94706508449?text=${encodeURIComponent(waMessage)}`;
+
+                document.getElementById("booking-form").classList.add("hidden");
+                document.getElementById("booking-success").classList.remove("hidden");
+                document.getElementById("booking-form").reset();
+                window.selectBookingType("Repair Service");
+                setDbStatus("online", "Vercel Database Live • Ready for Bookings");
+                showToast(`Booking ${booking.refCode} saved to Vercel DB!`, "success");
+            } catch (err) {
+                console.error("Save booking failed:", err);
+                errBox.textContent =
+                    err.status === 404
+                        ? "Booking API (/api/bookings) not found. Deploy index.html + api/ folder to Vercel with Neon Postgres attached."
+                        : (err.message || "Booking save karanna bari una.");
+                errBox.classList.remove("hidden");
+                showToast("Booking save karanna bari una.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitText.textContent = "Confirm & Save Booking";
+            }
+        });
+
+        // -------------------------------------------------------------------
+        // 6. CUSTOMER "MY BOOKINGS" (GET /api/bookings?scope=mine)
+        // -------------------------------------------------------------------
+        async function loadMyBookings() {
+            const container = document.getElementById("my-bookings-list");
+            container.innerHTML = `<p class="text-sm text-gray-400 text-center py-8">Loading your bookings...</p>`;
+
+            try {
+                const { bookings } = await apiRequest("/api/bookings?scope=mine", { method: "GET" });
+                if (!bookings || bookings.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-10 rounded-2xl border border-dashed border-white/15 bg-white/[0.02]">
+                            <i class="fa-solid fa-calendar-xmark text-3xl text-gray-600 mb-3"></i>
+                            <p class="text-sm text-gray-300 font-semibold">No bookings yet</p>
+                            <p class="text-xs text-gray-500 mt-1">Place a device or repair booking while logged in to track it here.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = bookings.map((b) => `
+                    <div class="rounded-2xl bg-black/50 border border-white/10 p-4 sm:p-5 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black tracking-wider text-gold">${escapeHtml(b.refCode)}</span>
+                                <span class="text-[11px] text-gray-500">&bull; ${escapeHtml(b.bookingType)}</span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getStatusBadgeClass(b.status)}">
+                                ${escapeHtml(b.status || "Pending")}
+                            </span>
+                        </div>
+                        <p class="text-white font-bold text-base">${escapeHtml(b.deviceModel)}</p>
+                        <div class="text-xs text-gray-400 flex flex-wrap gap-x-4 gap-y-1">
+                            <span><i class="fa-regular fa-calendar mr-1 text-gold"></i>${escapeHtml(b.preferredDate)}</span>
+                            <span><i class="fa-regular fa-clock mr-1 text-gold"></i>${escapeHtml(b.timeSlot || "")}</span>
+                        </div>
+                        ${b.notes ? `<p class="text-xs text-gray-300 bg-white/5 rounded-xl px-3 py-2 border border-white/5">${escapeHtml(b.notes)}</p>` : ""}
+                        <p class="text-[10px] text-gray-500">Booked: ${escapeHtml(formatCreatedDate(b))}</p>
+                    </div>
+                `).join("");
+            } catch (err) {
+                container.innerHTML = `<p class="text-sm text-red-300 text-center py-8">${escapeHtml(err.message)}</p>`;
+            }
+        }
+
+        // -------------------------------------------------------------------
+        // 7. ADMIN BOOKINGS DASHBOARD (GET/PATCH/DELETE /api/bookings)
+        // -------------------------------------------------------------------
+        async function loadAdminBookings() {
+            const container = document.getElementById("admin-bookings-list");
+            try {
+                const { bookings } = await apiRequest("/api/bookings?scope=all", { method: "GET" });
+                adminBookingsCache = bookings || [];
+                renderAdminBookings();
+            } catch (err) {
+                container.innerHTML = `<p class="text-sm text-red-300 text-center py-8">${escapeHtml(err.message)}</p>`;
+            }
+        }
+
+        function renderAdminBookings() {
+            const container = document.getElementById("admin-bookings-list");
+            const searchQ = (document.getElementById("admin-search").value || "").trim().toLowerCase();
+            const statusFilter = document.getElementById("admin-status-filter").value;
+
+            document.getElementById("kpi-total").textContent = adminBookingsCache.length;
+            document.getElementById("kpi-pending").textContent = adminBookingsCache.filter((b) => (b.status || "Pending") === "Pending").length;
+            document.getElementById("kpi-progress").textContent = adminBookingsCache.filter((b) => ["Confirmed", "In Progress"].includes(b.status)).length;
+            document.getElementById("kpi-completed").textContent = adminBookingsCache.filter((b) => b.status === "Completed").length;
+
+            const filtered = adminBookingsCache.filter((b) => {
+                const matchStatus = statusFilter === "All" || (b.status || "Pending") === statusFilter;
+                const matchSearch = !searchQ ||
+                    String(b.customerName || "").toLowerCase().includes(searchQ) ||
+                    String(b.phone || "").toLowerCase().includes(searchQ) ||
+                    String(b.deviceModel || "").toLowerCase().includes(searchQ) ||
+                    String(b.refCode || "").toLowerCase().includes(searchQ);
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 rounded-2xl border border-dashed border-white/15">
+                        <p class="text-sm text-gray-300 font-semibold">No bookings match your filter</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const statuses = ["Pending", "Confirmed", "In Progress", "Completed", "Cancelled"];
+            container.innerHTML = filtered.map((b) => {
+                const waNum = cleanWhatsAppPhone(b.phone);
+                const waReply = encodeURIComponent(
+                    `Hello ${b.customerName || ""}, this is Appledassa regarding your booking ${b.refCode || ""} (${b.deviceModel || ""}). Current status: ${b.status || "Pending"}.`
+                );
+                const isConfirmingDel = pendingDeleteId === b.id;
+
+                return `
+                    <div class="rounded-2xl bg-black/50 border border-white/10 p-4 sm:p-5 hover:border-gold/30 transition">
+                        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                            <div class="space-y-2 flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs font-black text-gold tracking-wider">${escapeHtml(b.refCode)}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${getStatusBadgeClass(b.status)}">${escapeHtml(b.status || "Pending")}</span>
+                                    <span class="text-[11px] text-gray-400 bg-white/5 px-2.5 py-0.5 rounded-full">${escapeHtml(b.bookingType || "General")}</span>
+                                    ${b.isGuest ? `<span class="text-[10px] text-gray-400 border border-white/15 px-2 py-0.5 rounded-full">Guest</span>` : `<span class="text-[10px] text-emerald-300 border border-emerald-500/25 px-2 py-0.5 rounded-full">Account</span>`}
+                                </div>
+                                <h4 class="text-white font-bold text-lg leading-snug">${escapeHtml(b.deviceModel)} <span class="text-sm font-normal text-gray-400">for</span> ${escapeHtml(b.customerName)}</h4>
+                                <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-300">
+                                    <a href="tel:${escapeHtml(b.phone)}" class="hover:text-gold"><i class="fa-solid fa-phone mr-1 text-gold"></i>${escapeHtml(b.phone)}</a>
+                                    ${b.email ? `<span class="text-gray-400"><i class="fa-solid fa-envelope mr-1 text-gold"></i>${escapeHtml(b.email)}</span>` : ""}
+                                    <span><i class="fa-regular fa-calendar mr-1 text-gold"></i>${escapeHtml(b.preferredDate)} (${escapeHtml(b.timeSlot || "")})</span>
+                                </div>
+                                ${b.notes ? `<p class="text-xs text-gray-300 bg-white/5 rounded-xl px-3 py-2 border border-white/5">${escapeHtml(b.notes)}</p>` : ""}
+                                <p class="text-[10px] text-gray-500">Created: ${escapeHtml(formatCreatedDate(b))}</p>
+                            </div>
+
+                            <div class="flex flex-wrap sm:flex-nowrap lg:flex-col items-stretch gap-2 lg:w-48 shrink-0">
+                                <select onchange="adminUpdateStatus('${escapeHtml(b.id)}', this.value)" class="input-luxury py-2 text-xs font-bold">
+                                    ${statuses.map((st) => `<option value="${st}" ${(b.status || "Pending") === st ? "selected" : ""}>${st}</option>`).join("")}
+                                </select>
+                                <div class="flex gap-2">
+                                    <a href="https://wa.me/${waNum}?text=${waReply}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold text-center transition">
+                                        <i class="fa-brands fa-whatsapp mr-1"></i> Chat
+                                    </a>
+                                    <button type="button" onclick="adminDeleteBooking('${escapeHtml(b.id)}')" class="flex-1 py-2 px-3 rounded-xl border text-xs font-bold transition ${
+                                        isConfirmingDel
+                                            ? "bg-red-500 text-white border-red-400"
+                                            : "bg-red-500/15 hover:bg-red-500/25 border-red-500/30 text-red-300"
+                                    }">
+                                        ${isConfirmingDel ? "Confirm?" : `<i class="fa-solid fa-trash mr-1"></i> Del`}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.adminUpdateStatus = async function (bookingId, newStatus) {
+            try {
+                const { booking } = await apiRequest("/api/bookings", {
+                    method: "PATCH",
+                    body: JSON.stringify({ id: Number(bookingId), status: newStatus })
+                });
+                const idx = adminBookingsCache.findIndex((b) => b.id === String(bookingId));
+                if (idx !== -1) adminBookingsCache[idx] = booking;
+                renderAdminBookings();
+                showToast(`Status updated to ${newStatus}`, "success");
+            } catch (err) {
+                showToast(err.message || "Status update failed.", "error");
+            }
+        };
+
+        window.adminDeleteBooking = async function (bookingId) {
+            if (pendingDeleteId !== bookingId) {
+                pendingDeleteId = bookingId;
+                renderAdminBookings();
+                clearTimeout(deleteResetTimer);
+                deleteResetTimer = setTimeout(() => {
+                    pendingDeleteId = null;
+                    renderAdminBookings();
+                }, 4000);
+                return;
+            }
+            pendingDeleteId = null;
+            clearTimeout(deleteResetTimer);
+
+            try {
+                await apiRequest(`/api/bookings?id=${encodeURIComponent(bookingId)}`, {
+                    method: "DELETE"
+                });
+                adminBookingsCache = adminBookingsCache.filter((b) => b.id !== String(bookingId));
+                renderAdminBookings();
+                showToast("Booking deleted from Vercel database.", "success");
+            } catch (err) {
+                showToast(err.message || "Delete failed.", "error");
+            }
+        };
+
+        // -------------------------------------------------------------------
+        // 8. EVENT LISTENERS & INITIALIZATION
+        // -------------------------------------------------------------------
+        document.querySelectorAll(".booking-type-btn").forEach((btn) => {
+            btn.addEventListener("click", () => window.selectBookingType(btn.dataset.type));
+        });
+
+        // Clicking any iPhone model in #inventory pre-fills the booking form
+        document.querySelectorAll("#inventory .cursor-pointer").forEach((pill) => {
+            pill.title = "Click to book / pre-order this model";
+            pill.addEventListener("click", () => {
+                const modelName = pill.textContent.trim();
+                window.startBookingFor("Device Purchase / Pre-Order", modelName);
+            });
+        });
+
+        // Default preferred booking date to today
+        const dateInput = document.getElementById("booking-date");
+        if (dateInput) {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, "0");
+            const dd = String(today.getDate()).padStart(2, "0");
+            dateInput.min = `${yyyy}-${mm}-${dd}`;
+            dateInput.value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        document.getElementById("admin-search").addEventListener("input", renderAdminBookings);
+        document.getElementById("admin-status-filter").addEventListener("change", renderAdminBookings);
+
+        ["auth-modal", "my-bookings-modal", "admin-modal"].forEach((id) => {
+            document.getElementById(id).addEventListener("click", (e) => {
+                if (e.target.id === id) window.closeModal(id);
+            });
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                window.closeModal("auth-modal");
+                window.closeModal("my-bookings-modal");
+                window.closeModal("admin-modal");
+            }
+        });
+
+        const moduleObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add("visible");
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll("#booking .fade-up").forEach((el) => moduleObserver.observe(el));
+
+        // Connect to Vercel API on page load
+        initBackend();
     </script>
 </body>
 </html>
